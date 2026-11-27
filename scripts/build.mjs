@@ -18,7 +18,11 @@ const builtins = new Set(builtinModules.flatMap(name => [name, `node:${name}`]))
 const imports = cliBuild.metafile.outputs['build/cli.js'].imports;
 if (imports.some(item => item.external && !builtins.has(item.path))) throw new Error('Distributed CLI has an external runtime dependency');
 await mkdir('cli', { recursive: true });
-await writeFile('cli/md2word.mjs', await readFile('build/cli.js'));
+// pnpm shortens virtual-store directory names differently on Windows and Linux.
+const cli = (await readFile('build/cli.js', 'utf8'))
+  .replace(/^\/\/ node_modules\/\.pnpm\/[^/\n]+\/node_modules\//gm, '// node_modules/');
+await writeFile('build/cli.js', cli);
+await writeFile('cli/md2word.mjs', cli);
 const html = await readFile('dist/index.html', 'utf8') + `\n<!--\n${licenses.replaceAll('-->', '-- >')}\n-->\n`;
 if (/<script\b[^>]*\bsrc\s*=|<link\b[^>]*\brel=["']stylesheet/i.test(html)) {
   throw new Error('Build is not a standalone HTML file');
