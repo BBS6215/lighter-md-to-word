@@ -4,7 +4,7 @@
 
 [中文](./README.md) · [English](./README.en.md)
 
-A self-contained HTML app of about **0.67 MB**: download, double-click, paste Markdown, and export `.docx`. Also includes a prebuilt CLI for local AI assistants, Skills, and scripts: **~0.27 MB download**, ~1.25 MB entry after extraction.
+A self-contained HTML app of about **0.70 MB** for pasting Markdown, copying formatted content, and exporting Word documents offline. The prebuilt CLI for local AI assistants, Skills, and scripts is a **~0.28 MB download** with a ~1.31 MB entry after extraction.
 
 The browser interface currently uses Chinese labels; this guide documents both entry points in English.
 
@@ -16,7 +16,7 @@ The browser interface currently uses Chinese labels; this guide documents both e
 
 | Workflow | What you need | Runtime |
 |---|---|---|
-| Paste / import / preview / export | Only `md2word.html`, ~0.67 MB | Desktop Chrome or Edge; no Node.js, Git, or installer |
+| Paste / import / preview / copy / export | Only `md2word.html`, ~0.70 MB | Desktop Chrome or Edge; no Node.js, Git, or installer |
 | Local AI / Skill / automation | CLI ZIP includes `cli/md2word.mjs`, `md2word.cmd`, a bilingual quick start, and licenses | **Node.js 22.12+**; no pnpm, npm install, or build step |
 
 Version **1.1.0**. The product name is **Lighter · MD to Word**. The repository and local project directory are named `lighter-md-to-word`; HTML filenames and the `md2word` command remain compatible. Development `node_modules` are not distributed.
@@ -25,7 +25,7 @@ Version **1.1.0**. The product name is **Lighter · MD to Word**. The repository
 
 1. Download the HTML file above as `md2word.html`. If your browser displays its source, use Save As.
 2. Open it locally. Paste Markdown or import / drop a UTF-8 `.md`, `.markdown`, or `.txt` file.
-3. Pick a profile, check the preview, and click **导出 Word** (Export Word). **格式设置** opens formatting settings. `Ctrl+Enter` also works.
+3. Pick a profile and check the preview. Click **复制** (Copy) to paste the content into an editor or text field. To download a file, click **导出 Word** (Export Word) or press `Ctrl+Enter`. **格式设置** opens formatting settings.
 
 **Share just the HTML file** with someone who wants the browser app. Scripts, CSS, icon, and runtime dependency licenses are embedded. Conversion needs no server, account, remote assets, or uploads.
 
@@ -111,9 +111,9 @@ Optionally install a thin `md2word` Skill. **After installation**, invoke it wit
 
 ## Supported content and validation
 
-Headings, emphasis, links, nested lists, tasks, basic tables, and code are supported. Relative or unsupported links remain plain text with their destinations. Images become alt-text placeholders; no image resources are loaded. Math stays as source text. Complex HTML is not executed and produces warnings. Standalone `<br>` creates blank lines; thematic breaks are removed for this document style while ordinary hyphens and tables remain intact. Forbidden XML characters block export with a location message.
+Headings, emphasis, links, nested lists, tasks, basic tables, and code are supported. Common emphasis patterns adjacent to Chinese punctuation are recognized, for example `**责任部门：**综合管理部`. Relative or unsupported links remain plain text with their destinations. Images become alt-text placeholders; no image resources are loaded. Math stays as source text. Complex HTML is not executed and produces warnings. Standalone `<br>` creates blank lines; thematic breaks are removed for this document style while ordinary hyphens and tables remain intact. Forbidden XML characters block export with a location message.
 
-Version 1.1.0 passed 72 regression tests, relevant Chrome / Edge checks, real browser downloads, OOXML validation, WPS opening, and rendered-page inspection. The prebuilt distribution receives additional checks outside the source tree and without node_modules. See [validation records (Chinese)](./docs/validation.md) for exact coverage and platform limits.
+The app passed 78 regression tests. Verification included copying from the offline HTML in Chrome, pasting into WPS, downloading a Word document, and inspecting its rendered page. The prebuilt CLI also runs outside the source tree without node_modules. See [validation records (Chinese)](./docs/validation.md).
 
 ## Build from source
 

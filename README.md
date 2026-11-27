@@ -4,7 +4,7 @@
 
 [中文](./README.md) · [English](./README.en.md)
 
-单文件约 **0.67 MB**，下载后双击即用。离线转换、正文不上传、最多三套排版配置。另提供预打包 CLI（下载包约 **0.27 MB**，解压后入口约 1.25 MB），供本地 AI、Skill 和脚本直接调用。
+单文件约 **0.70 MB**，下载后双击即用。离线转换、正文不上传、最多三套排版配置。另提供预打包 CLI（下载包约 **0.28 MB**，解压后入口约 1.31 MB），供本地 AI、Skill 和脚本直接调用。
 
 **[下载 HTML](https://github.com/BBS6215/lighter-md-to-word/raw/refs/heads/main/md2word.html)** · **[下载 CLI 便携包](https://github.com/BBS6215/lighter-md-to-word/raw/refs/heads/main/downloads/lighter-md-to-word-cli.zip)** · [AI 接入说明](./docs/skill-integration.md)
 
@@ -14,7 +14,7 @@
 
 | 使用方式 | 拿到什么 | 需要什么 |
 |---|---|---|
-| 手动粘贴、拖入、预览、导出 | 一个 `md2word.html`，约 0.67 MB | 桌面 Chrome / Edge；无需 Node.js、Git 或安装程序 |
+| 手动粘贴、拖入、预览、复制、导出 | 一个 `md2word.html`，约 0.70 MB | 桌面 Chrome / Edge；无需 Node.js、Git 或安装程序 |
 | 本地 AI / Skill / 脚本调用 | CLI ZIP 内有 `cli/md2word.mjs`、`md2word.cmd`、双语快速说明和许可文件 | Node.js **22.12 或更新版本**；无需 pnpm、`npm install` 或自行构建 |
 
 当前版本 **1.1.0**。对外名称为 **Lighter · MD to Word**；仓库与本机项目目录统一为 `lighter-md-to-word`；HTML 文件名和短命令继续使用 `md2word`，保持现有调用兼容。开发目录里的 `node_modules` 不随下载分发。
@@ -23,7 +23,7 @@
 
 1. 点击上方“下载 HTML”，保存为 `md2word.html`。若浏览器只显示源码，使用“另存为”保存文件。
 2. 双击打开，粘贴 Markdown，或导入 / 拖入 UTF-8 的 `.md`、`.markdown`、`.txt`。
-3. 选择排版配置，核对预览，点击“导出 Word”；也支持 `Ctrl+Enter`。
+3. 选择排版配置并核对预览。短内容可点“复制”，直接粘贴到 Word、WPS 或文本框。需要文件时点“导出 Word”，也支持 `Ctrl+Enter`。
 
 分享给朋友时，**只发这个 HTML 即可**。图标、脚本、样式和依赖许可均在文件内，无需联网加载资源。
 
@@ -109,9 +109,9 @@ node ./cli/md2word.mjs convert --input "./final.md"
 
 ## 支持范围与验证
 
-支持标题、强调、链接、嵌套列表、任务标记、基础表格和代码。相对或不支持的链接保留文字与地址；图片使用替代文字，不加载资源；公式保留原文，复杂 HTML 不执行并提示。独立 `<br>` 生成空行；Markdown 分隔线按材料排版去掉，普通减号与表格保留。非法 XML 字符会阻止导出并提示位置。
+支持标题、强调、链接、嵌套列表、任务标记、基础表格和代码。相邻中文标点的常见加粗写法也受支持，例如 `**责任部门：**综合管理部`。相对或不支持的链接保留文字与地址；图片使用替代文字，不加载资源；公式保留原文，复杂 HTML 不执行并提示。独立 `<br>` 生成空行；Markdown 分隔线按材料排版去掉，普通减号与表格保留。非法 XML 字符会阻止导出并提示位置。
 
-已完成 1.1.0 的 72 项回归、Chrome / Edge 相关检查、真实浏览器下载、OOXML 校验、WPS 打开及页面渲染；本次预打包 CLI 另做脱离源码和 node_modules 的运行检查。具体结果及未实测平台见 [验证记录](./docs/validation.md)。
+通过 78 项回归测试。实测 Chrome 离线网页复制、WPS 粘贴和 Word 导出，并检查了导出页面。预打包 CLI 支持脱离源码和 node_modules 运行。具体结果见 [验证记录](./docs/validation.md)。
 
 ## 从源码开发
 

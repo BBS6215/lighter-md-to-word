@@ -36,6 +36,74 @@ test('standalone offline app downloads a real DOCX identical to the shared engin
   expect(network).toEqual([]); expect(errors).toEqual([]);
 });
 
+test('offline copy includes rich and plain preview content from the latest edit', async ({ page }) => {
+  const writes: { html: string; text: string }[] = [];
+  await page.exposeFunction('recordCopy', (html: string, text: string) => { writes.push({ html, text }); });
+  await page.addInitScript(() => {
+    const recordCopy = (window as typeof window & { recordCopy: (html: string, text: string) => Promise<void> }).recordCopy;
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async write([item]: ClipboardItem[]) {
+          const html = await (await item.getType('text/html')).text();
+          const text = await (await item.getType('text/plain')).text();
+          await recordCopy(html, text);
+        },
+      },
+    });
+  });
+  await page.context().setOffline(true);
+  await page.goto(app);
+  const copy = page.getByRole('button', { name: '复制', exact: true });
+  const input = page.getByRole('textbox', { name: 'Markdown 原文', exact: true });
+  await expect(copy).toBeDisabled();
+  await input.fill('旧稿正文');
+  await expect(page.locator('#preview-content')).toHaveText('旧稿正文');
+
+  const markdown = '## 审查意见\n\n请核对**材料名称：**附表一。\n\n- 尾部标记';
+  await input.evaluate((editor, text) => {
+    (editor as HTMLTextAreaElement).value = text;
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector<HTMLButtonElement>('#copy-content')!.click();
+  }, markdown);
+  await expect(page.locator('#app-message')).toHaveText('已复制');
+  expect(writes).toHaveLength(1);
+  expect(writes[0].html).toContain('<strong>材料名称：</strong>');
+  expect(writes[0].html).not.toContain('旧稿正文');
+  expect(writes[0].text.split(/\n+/u)).toEqual(['一、审查意见', '请核对材料名称：附表一。', '• 尾部标记']);
+  await expect(input).toHaveValue(markdown);
+  await input.fill('---');
+  await expect(copy).toBeDisabled();
+});
+
+test('copy reports a plain-text fallback and a denied clipboard accurately', async ({ page }) => {
+  const writes: string[] = [];
+  await page.exposeFunction('recordTextCopy', (text: string) => { writes.push(text); });
+  await page.addInitScript(() => {
+    const recordTextCopy = (window as typeof window & { recordTextCopy: (text: string) => Promise<void> }).recordTextCopy;
+    let attempts = 0;
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async write() { throw new DOMException('denied', 'NotAllowedError'); },
+        async writeText(text: string) {
+          if (++attempts === 2) throw new DOMException('denied', 'NotAllowedError');
+          await recordTextCopy(text);
+        },
+      },
+    });
+  });
+  await page.goto(app);
+  await page.getByRole('textbox', { name: 'Markdown 原文', exact: true }).fill('复制**重点**。');
+  const copy = page.getByRole('button', { name: '复制', exact: true });
+  const notice = page.locator('#app-message');
+  await copy.click();
+  await expect(notice).toHaveText('已复制纯文本');
+  expect(writes).toEqual(['复制重点。']);
+  await copy.click();
+  await expect(notice).toHaveText('复制失败，请选中右侧预览内容后手动复制。');
+  expect(writes).toHaveLength(1);
+  await expect(copy).toBeEnabled();
+});
+
 test('three profiles, browser persistence, JSON handoff and CLI fixed default work from a different directory', async ({ page }, info) => {
   await page.goto(app); await page.getByRole('button', { name: '格式设置' }).click();
   const bodySize = page.getByRole('spinbutton', { name: '正文 字号', exact: true });

@@ -100,6 +100,47 @@ describe('XML text validity', () => {
   });
 });
 
+describe('Chinese punctuation next to Markdown emphasis', () => {
+  it('renders emphasis in paragraphs, lists and tables in preview and Word', async () => {
+    const markdown = [
+      '请学习**《公司章程》**及配套制度。请核对**材料名称：**附表一。',
+      '',
+      '- **责任部门：**综合管理部',
+      '',
+      '| 项目 | 内容 |',
+      '| --- | --- |',
+      '| 编制 | **状态：**进行中 |',
+    ].join('\n');
+    const model = parseDocument(markdown), settings = defaultSettings();
+    const preview = renderPreview(model, settings);
+    const xml = strFromU8(unzipSync(await generateWord(model, settings))['word/document.xml']);
+    const wordRuns = xml.match(/<w:r\b[^>]*>[\s\S]*?<\/w:r>/gu) ?? [];
+
+    for (const text of ['《公司章程》', '材料名称：', '责任部门：', '状态：']) {
+      expect(preview).toContain(`<strong>${text}</strong>`);
+      const run = wordRuns.find(run => run.includes(`>${text}</w:t>`));
+      expect(run).toMatch(/<w:b\/>/u);
+    }
+    expect(xml).not.toContain('**');
+  });
+
+  it('keeps escaped, code and unmatched stars as literal text', () => {
+    const markdown = [
+      '请保留\\*\\*字面符号\\*\\*。 `**行内代码**`。',
+      '星级为 *****，公式为 3 * 4。',
+      '请核对**未闭合：原样保留。',
+      '```text\n**代码块**\n```',
+    ].join('\n\n');
+    const preview = renderPreview(parseDocument(markdown), defaultSettings());
+    expect(preview).toContain('**字面符号**');
+    expect(preview).toContain('<code>**行内代码**</code>');
+    expect(preview).toContain('**代码块**');
+    expect(preview).toContain('星级为 *****，公式为 3 * 4。');
+    expect(preview).toContain('**未闭合：原样保留。');
+    expect(preview).not.toContain('<strong>');
+  });
+});
+
 describe('direct duplicate profile assertions', () => {
   it('rejects duplicate profile names and IDs independently', () => {
     const store = defaultStore();

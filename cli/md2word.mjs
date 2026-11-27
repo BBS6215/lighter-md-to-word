@@ -3858,8 +3858,8 @@ function markdownSpace(code3) {
 var unicodePunctuation = regexCheck(new RegExp("\\p{P}|\\p{S}", "u"));
 var unicodeWhitespace = regexCheck(/\s/);
 function regexCheck(regex) {
-  return check2;
-  function check2(code3) {
+  return check3;
+  function check3(code3) {
     return code3 !== null && code3 > -1 && regex.test(String.fromCharCode(code3));
   }
 }
@@ -8745,10 +8745,10 @@ function anyFactory(tests) {
     return false;
   }
 }
-function propertiesFactory(check2) {
+function propertiesFactory(check3) {
   const checkAsRecord = (
     /** @type {Record<string, unknown>} */
-    check2
+    check3
   );
   return castFactory(all2);
   function all2(node2) {
@@ -8758,21 +8758,21 @@ function propertiesFactory(check2) {
       node2
     );
     let key;
-    for (key in check2) {
+    for (key in check3) {
       if (nodeAsRecord[key] !== checkAsRecord[key]) return false;
     }
     return true;
   }
 }
-function typeFactory(check2) {
+function typeFactory(check3) {
   return castFactory(type2);
   function type2(node2) {
-    return node2 && node2.type === check2;
+    return node2 && node2.type === check3;
   }
 }
 function castFactory(testFunction) {
-  return check2;
-  function check2(value, index2, parent) {
+  return check3;
+  function check3(value, index2, parent) {
     return Boolean(
       looksLikeANode(value) && testFunction.call(
         this,
@@ -8805,12 +8805,12 @@ function visitParents(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, rev
     throw new Error("Unexpected value `" + tree + "` for `tree`, expected node");
   }
   let preorder = true;
-  let check2;
+  let check3;
   let visitors;
   let enter;
   let exit3;
   if (typeof enterOrVisitorsOrReverse === "function" || enterOrVisitorsOrReverse && typeof enterOrVisitorsOrReverse === "object") {
-    check2 = /** @type {Test} */
+    check3 = /** @type {Test} */
     testOrEnterOrVisitors;
     visitors = enterOrVisitorsOrReverse;
     if (reverse) preorder = false;
@@ -8842,7 +8842,7 @@ function visitParents(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, rev
       "Unexpected value `" + visitors + "` for `enter` or `visitors`, expected visitor or object with visitors"
     );
   }
-  const is2 = convert(check2);
+  const is2 = convert(check3);
   const step = preorder ? 1 : -1;
   factory(tree, void 0, [])();
   function factory(node2, index2, parents) {
@@ -8864,7 +8864,7 @@ function visitParents(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, rev
     }
     return visit2;
     function visit2() {
-      const matches = !check2 || is2(node2, index2, parents[parents.length - 1] || void 0);
+      const matches = !check3 || is2(node2, index2, parents[parents.length - 1] || void 0);
       let result = empty;
       if (enter && matches) {
         result = toResult(enter(node2, parents, index2));
@@ -9955,12 +9955,12 @@ function encode(tokens, start) {
   }
 }
 function improve(items, chosen, mistake, before, after) {
-  for (const attention4 of mistake.attention) {
-    const current = chosen.get(attention4) || attention4.sequences[0];
-    for (const sequence of attention4.sequences) {
+  for (const attention5 of mistake.attention) {
+    const current = chosen.get(attention5) || attention5.sequences[0];
+    for (const sequence of attention5.sequences) {
       if (sequence === current) continue;
       const trial = new Map(chosen);
-      trial.set(attention4, sequence);
+      trial.set(attention5, sequence);
       const tokens = render(items, trial, before, after);
       const next = check(tokens, before, after);
       if (!next || next.index > mistake.index) {
@@ -10117,8 +10117,8 @@ function phrasing2(parent, state2, info) {
   indexStack.pop();
   return results;
 }
-function attentionItem(node2, attention4, state2, tracker) {
-  const { construct, markers, sizes } = attention4(node2, state2);
+function attentionItem(node2, attention5, state2, tracker) {
+  const { construct, markers, sizes } = attention5(node2, state2);
   const sequences = attentionSequences(node2.type, markers, sizes);
   const sequence = sequences[0];
   const exit3 = state2.enter(construct);
@@ -10256,11 +10256,11 @@ function peek(_, _12, state2) {
 
 // node_modules/.pnpm/unist-util-visit@5.2.0/node_modules/unist-util-visit/lib/index.js
 function visit(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, maybeReverse) {
-  let check2;
+  let check3;
   let visitors;
   let reverse;
   if (typeof enterOrVisitorsOrReverse === "function" || enterOrVisitorsOrReverse && typeof enterOrVisitorsOrReverse === "object") {
-    check2 = /** @type {Test} */
+    check3 = /** @type {Test} */
     testOrEnterOrVisitors;
     visitors = enterOrVisitorsOrReverse;
     reverse = maybeReverse;
@@ -10270,9 +10270,9 @@ function visit(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, maybeRever
     reverse = enterOrVisitorsOrReverse;
   }
   if (typeof visitors === "function") {
-    visitParents(tree, check2, wrap2(visitors), reverse);
+    visitParents(tree, check3, wrap2(visitors), reverse);
   } else {
-    visitParents(tree, check2, wrapVisitors(visitors), reverse);
+    visitParents(tree, check3, wrapVisitors(visitors), reverse);
   }
 }
 function wrapVisitors(visitors) {
@@ -12494,6 +12494,1572 @@ function remarkGfm(options2) {
   toMarkdownExtensions.push(gfmToMarkdown(settings));
 }
 
+// node_modules/.pnpm/micromark-util-symbol@2.0.1/node_modules/micromark-util-symbol/lib/codes.js
+var codes = (
+  /** @type {const} */
+  {
+    carriageReturn: -5,
+    lineFeed: -4,
+    carriageReturnLineFeed: -3,
+    horizontalTab: -2,
+    virtualSpace: -1,
+    eof: null,
+    nul: 0,
+    soh: 1,
+    stx: 2,
+    etx: 3,
+    eot: 4,
+    enq: 5,
+    ack: 6,
+    bel: 7,
+    bs: 8,
+    ht: 9,
+    // `\t`
+    lf: 10,
+    // `\n`
+    vt: 11,
+    // `\v`
+    ff: 12,
+    // `\f`
+    cr: 13,
+    // `\r`
+    so: 14,
+    si: 15,
+    dle: 16,
+    dc1: 17,
+    dc2: 18,
+    dc3: 19,
+    dc4: 20,
+    nak: 21,
+    syn: 22,
+    etb: 23,
+    can: 24,
+    em: 25,
+    sub: 26,
+    esc: 27,
+    fs: 28,
+    gs: 29,
+    rs: 30,
+    us: 31,
+    space: 32,
+    exclamationMark: 33,
+    // `!`
+    quotationMark: 34,
+    // `"`
+    numberSign: 35,
+    // `#`
+    dollarSign: 36,
+    // `$`
+    percentSign: 37,
+    // `%`
+    ampersand: 38,
+    // `&`
+    apostrophe: 39,
+    // `'`
+    leftParenthesis: 40,
+    // `(`
+    rightParenthesis: 41,
+    // `)`
+    asterisk: 42,
+    // `*`
+    plusSign: 43,
+    // `+`
+    comma: 44,
+    // `,`
+    dash: 45,
+    // `-`
+    dot: 46,
+    // `.`
+    slash: 47,
+    // `/`
+    digit0: 48,
+    // `0`
+    digit1: 49,
+    // `1`
+    digit2: 50,
+    // `2`
+    digit3: 51,
+    // `3`
+    digit4: 52,
+    // `4`
+    digit5: 53,
+    // `5`
+    digit6: 54,
+    // `6`
+    digit7: 55,
+    // `7`
+    digit8: 56,
+    // `8`
+    digit9: 57,
+    // `9`
+    colon: 58,
+    // `:`
+    semicolon: 59,
+    // `;`
+    lessThan: 60,
+    // `<`
+    equalsTo: 61,
+    // `=`
+    greaterThan: 62,
+    // `>`
+    questionMark: 63,
+    // `?`
+    atSign: 64,
+    // `@`
+    uppercaseA: 65,
+    // `A`
+    uppercaseB: 66,
+    // `B`
+    uppercaseC: 67,
+    // `C`
+    uppercaseD: 68,
+    // `D`
+    uppercaseE: 69,
+    // `E`
+    uppercaseF: 70,
+    // `F`
+    uppercaseG: 71,
+    // `G`
+    uppercaseH: 72,
+    // `H`
+    uppercaseI: 73,
+    // `I`
+    uppercaseJ: 74,
+    // `J`
+    uppercaseK: 75,
+    // `K`
+    uppercaseL: 76,
+    // `L`
+    uppercaseM: 77,
+    // `M`
+    uppercaseN: 78,
+    // `N`
+    uppercaseO: 79,
+    // `O`
+    uppercaseP: 80,
+    // `P`
+    uppercaseQ: 81,
+    // `Q`
+    uppercaseR: 82,
+    // `R`
+    uppercaseS: 83,
+    // `S`
+    uppercaseT: 84,
+    // `T`
+    uppercaseU: 85,
+    // `U`
+    uppercaseV: 86,
+    // `V`
+    uppercaseW: 87,
+    // `W`
+    uppercaseX: 88,
+    // `X`
+    uppercaseY: 89,
+    // `Y`
+    uppercaseZ: 90,
+    // `Z`
+    leftSquareBracket: 91,
+    // `[`
+    backslash: 92,
+    // `\`
+    rightSquareBracket: 93,
+    // `]`
+    caret: 94,
+    // `^`
+    underscore: 95,
+    // `_`
+    graveAccent: 96,
+    // `` ` ``
+    lowercaseA: 97,
+    // `a`
+    lowercaseB: 98,
+    // `b`
+    lowercaseC: 99,
+    // `c`
+    lowercaseD: 100,
+    // `d`
+    lowercaseE: 101,
+    // `e`
+    lowercaseF: 102,
+    // `f`
+    lowercaseG: 103,
+    // `g`
+    lowercaseH: 104,
+    // `h`
+    lowercaseI: 105,
+    // `i`
+    lowercaseJ: 106,
+    // `j`
+    lowercaseK: 107,
+    // `k`
+    lowercaseL: 108,
+    // `l`
+    lowercaseM: 109,
+    // `m`
+    lowercaseN: 110,
+    // `n`
+    lowercaseO: 111,
+    // `o`
+    lowercaseP: 112,
+    // `p`
+    lowercaseQ: 113,
+    // `q`
+    lowercaseR: 114,
+    // `r`
+    lowercaseS: 115,
+    // `s`
+    lowercaseT: 116,
+    // `t`
+    lowercaseU: 117,
+    // `u`
+    lowercaseV: 118,
+    // `v`
+    lowercaseW: 119,
+    // `w`
+    lowercaseX: 120,
+    // `x`
+    lowercaseY: 121,
+    // `y`
+    lowercaseZ: 122,
+    // `z`
+    leftCurlyBrace: 123,
+    // `{`
+    verticalBar: 124,
+    // `|`
+    rightCurlyBrace: 125,
+    // `}`
+    tilde: 126,
+    // `~`
+    del: 127,
+    // Unicode Specials block.
+    byteOrderMarker: 65279,
+    // Unicode Specials block.
+    replacementCharacter: 65533
+    // `�`
+  }
+);
+
+// node_modules/.pnpm/micromark-util-symbol@2.0.1/node_modules/micromark-util-symbol/lib/constants.js
+var constants = (
+  /** @type {const} */
+  {
+    attentionSideAfter: 2,
+    // Symbol to mark an attention sequence as after content: `a*`
+    attentionSideBefore: 1,
+    // Symbol to mark an attention sequence as before content: `*a`
+    atxHeadingOpeningFenceSizeMax: 6,
+    // 6 number signs is fine, 7 isn’t.
+    autolinkDomainSizeMax: 63,
+    // 63 characters is fine, 64 is too many.
+    autolinkSchemeSizeMax: 32,
+    // 32 characters is fine, 33 is too many.
+    cdataOpeningString: "CDATA[",
+    // And preceded by `<![`.
+    characterGroupPunctuation: 2,
+    // Symbol used to indicate a character is punctuation
+    characterGroupWhitespace: 1,
+    // Symbol used to indicate a character is whitespace
+    characterReferenceDecimalSizeMax: 7,
+    // `&#9999999;`.
+    characterReferenceHexadecimalSizeMax: 6,
+    // `&#xff9999;`.
+    characterReferenceNamedSizeMax: 31,
+    // `&CounterClockwiseContourIntegral;`.
+    codeFencedSequenceSizeMin: 3,
+    // At least 3 ticks or tildes are needed.
+    contentTypeContent: "content",
+    contentTypeDocument: "document",
+    contentTypeFlow: "flow",
+    contentTypeString: "string",
+    contentTypeText: "text",
+    hardBreakPrefixSizeMin: 2,
+    // At least 2 trailing spaces are needed.
+    htmlBasic: 6,
+    // Symbol for `<div`
+    htmlCdata: 5,
+    // Symbol for `<![CDATA[]]>`
+    htmlComment: 2,
+    // Symbol for `<!---->`
+    htmlComplete: 7,
+    // Symbol for `<x>`
+    htmlDeclaration: 4,
+    // Symbol for `<!doctype>`
+    htmlInstruction: 3,
+    // Symbol for `<?php?>`
+    htmlRawSizeMax: 8,
+    // Length of `textarea`.
+    htmlRaw: 1,
+    // Symbol for `<script>`
+    linkResourceDestinationBalanceMax: 32,
+    // See: <https://spec.commonmark.org/0.30/#link-destination>, <https://github.com/remarkjs/react-markdown/issues/658#issuecomment-984345577>
+    linkReferenceSizeMax: 999,
+    // See: <https://spec.commonmark.org/0.30/#link-label>
+    listItemValueSizeMax: 10,
+    // See: <https://spec.commonmark.org/0.30/#ordered-list-marker>
+    numericBaseDecimal: 10,
+    numericBaseHexadecimal: 16,
+    tabSize: 4,
+    // Tabs have a hard-coded size of 4, per CommonMark.
+    thematicBreakMarkerCountMin: 3,
+    // At least 3 asterisks, dashes, or underscores are needed.
+    v8MaxSafeChunkSize: 1e4
+    // V8 (and potentially others) have problems injecting giant arrays into other arrays, hence we operate in chunks.
+  }
+);
+
+// node_modules/.pnpm/micromark-util-symbol@2.0.1/node_modules/micromark-util-symbol/lib/types.js
+var types = (
+  /** @type {const} */
+  {
+    // Generic type for data, such as in a title, a destination, etc.
+    data: "data",
+    // Generic type for syntactic whitespace (tabs, virtual spaces, spaces).
+    // Such as, between a fenced code fence and an info string.
+    whitespace: "whitespace",
+    // Generic type for line endings (line feed, carriage return, carriage return +
+    // line feed).
+    lineEnding: "lineEnding",
+    // A line ending, but ending a blank line.
+    lineEndingBlank: "lineEndingBlank",
+    // Generic type for whitespace (tabs, virtual spaces, spaces) at the start of a
+    // line.
+    linePrefix: "linePrefix",
+    // Generic type for whitespace (tabs, virtual spaces, spaces) at the end of a
+    // line.
+    lineSuffix: "lineSuffix",
+    // Whole ATX heading:
+    //
+    // ```markdown
+    // #
+    // ## Alpha
+    // ### Bravo ###
+    // ```
+    //
+    // Includes `atxHeadingSequence`, `whitespace`, `atxHeadingText`.
+    atxHeading: "atxHeading",
+    // Sequence of number signs in an ATX heading (`###`).
+    atxHeadingSequence: "atxHeadingSequence",
+    // Content in an ATX heading (`alpha`).
+    // Includes text.
+    atxHeadingText: "atxHeadingText",
+    // Whole autolink (`<https://example.com>` or `<admin@example.com>`)
+    // Includes `autolinkMarker` and `autolinkProtocol` or `autolinkEmail`.
+    autolink: "autolink",
+    // Email autolink w/o markers (`admin@example.com`)
+    autolinkEmail: "autolinkEmail",
+    // Marker around an `autolinkProtocol` or `autolinkEmail` (`<` or `>`).
+    autolinkMarker: "autolinkMarker",
+    // Protocol autolink w/o markers (`https://example.com`)
+    autolinkProtocol: "autolinkProtocol",
+    // A whole character escape (`\-`).
+    // Includes `escapeMarker` and `characterEscapeValue`.
+    characterEscape: "characterEscape",
+    // The escaped character (`-`).
+    characterEscapeValue: "characterEscapeValue",
+    // A whole character reference (`&amp;`, `&#8800;`, or `&#x1D306;`).
+    // Includes `characterReferenceMarker`, an optional
+    // `characterReferenceMarkerNumeric`, in which case an optional
+    // `characterReferenceMarkerHexadecimal`, and a `characterReferenceValue`.
+    characterReference: "characterReference",
+    // The start or end marker (`&` or `;`).
+    characterReferenceMarker: "characterReferenceMarker",
+    // Mark reference as numeric (`#`).
+    characterReferenceMarkerNumeric: "characterReferenceMarkerNumeric",
+    // Mark reference as numeric (`x` or `X`).
+    characterReferenceMarkerHexadecimal: "characterReferenceMarkerHexadecimal",
+    // Value of character reference w/o markers (`amp`, `8800`, or `1D306`).
+    characterReferenceValue: "characterReferenceValue",
+    // Whole fenced code:
+    //
+    // ````markdown
+    // ```js
+    // alert(1)
+    // ```
+    // ````
+    codeFenced: "codeFenced",
+    // A fenced code fence, including whitespace, sequence, info, and meta
+    // (` ```js `).
+    codeFencedFence: "codeFencedFence",
+    // Sequence of grave accent or tilde characters (` ``` `) in a fence.
+    codeFencedFenceSequence: "codeFencedFenceSequence",
+    // Info word (`js`) in a fence.
+    // Includes string.
+    codeFencedFenceInfo: "codeFencedFenceInfo",
+    // Meta words (`highlight="1"`) in a fence.
+    // Includes string.
+    codeFencedFenceMeta: "codeFencedFenceMeta",
+    // A line of code.
+    codeFlowValue: "codeFlowValue",
+    // Whole indented code:
+    //
+    // ```markdown
+    //     alert(1)
+    // ```
+    //
+    // Includes `lineEnding`, `linePrefix`, and `codeFlowValue`.
+    codeIndented: "codeIndented",
+    // A text code (``` `alpha` ```).
+    // Includes `codeTextSequence`, `codeTextData`, `lineEnding`, and can include
+    // `codeTextPadding`.
+    codeText: "codeText",
+    codeTextData: "codeTextData",
+    // A space or line ending right after or before a tick.
+    codeTextPadding: "codeTextPadding",
+    // A text code fence (` `` `).
+    codeTextSequence: "codeTextSequence",
+    // Whole content:
+    //
+    // ```markdown
+    // [a]: b
+    // c
+    // =
+    // d
+    // ```
+    //
+    // Includes `paragraph` and `definition`.
+    content: "content",
+    // Whole definition:
+    //
+    // ```markdown
+    // [micromark]: https://github.com/micromark/micromark
+    // ```
+    //
+    // Includes `definitionLabel`, `definitionMarker`, `whitespace`,
+    // `definitionDestination`, and optionally `lineEnding` and `definitionTitle`.
+    definition: "definition",
+    // Destination of a definition (`https://github.com/micromark/micromark` or
+    // `<https://github.com/micromark/micromark>`).
+    // Includes `definitionDestinationLiteral` or `definitionDestinationRaw`.
+    definitionDestination: "definitionDestination",
+    // Enclosed destination of a definition
+    // (`<https://github.com/micromark/micromark>`).
+    // Includes `definitionDestinationLiteralMarker` and optionally
+    // `definitionDestinationString`.
+    definitionDestinationLiteral: "definitionDestinationLiteral",
+    // Markers of an enclosed definition destination (`<` or `>`).
+    definitionDestinationLiteralMarker: "definitionDestinationLiteralMarker",
+    // Unenclosed destination of a definition
+    // (`https://github.com/micromark/micromark`).
+    // Includes `definitionDestinationString`.
+    definitionDestinationRaw: "definitionDestinationRaw",
+    // Text in an destination (`https://github.com/micromark/micromark`).
+    // Includes string.
+    definitionDestinationString: "definitionDestinationString",
+    // Label of a definition (`[micromark]`).
+    // Includes `definitionLabelMarker` and `definitionLabelString`.
+    definitionLabel: "definitionLabel",
+    // Markers of a definition label (`[` or `]`).
+    definitionLabelMarker: "definitionLabelMarker",
+    // Value of a definition label (`micromark`).
+    // Includes string.
+    definitionLabelString: "definitionLabelString",
+    // Marker between a label and a destination (`:`).
+    definitionMarker: "definitionMarker",
+    // Title of a definition (`"x"`, `'y'`, or `(z)`).
+    // Includes `definitionTitleMarker` and optionally `definitionTitleString`.
+    definitionTitle: "definitionTitle",
+    // Marker around a title of a definition (`"`, `'`, `(`, or `)`).
+    definitionTitleMarker: "definitionTitleMarker",
+    // Data without markers in a title (`z`).
+    // Includes string.
+    definitionTitleString: "definitionTitleString",
+    // Emphasis (`*alpha*`).
+    // Includes `emphasisSequence` and `emphasisText`.
+    emphasis: "emphasis",
+    // Sequence of emphasis markers (`*` or `_`).
+    emphasisSequence: "emphasisSequence",
+    // Emphasis text (`alpha`).
+    // Includes text.
+    emphasisText: "emphasisText",
+    // The character escape marker (`\`).
+    escapeMarker: "escapeMarker",
+    // A hard break created with a backslash (`\\n`).
+    // Note: does not include the line ending.
+    hardBreakEscape: "hardBreakEscape",
+    // A hard break created with trailing spaces (`  \n`).
+    // Does not include the line ending.
+    hardBreakTrailing: "hardBreakTrailing",
+    // Flow HTML:
+    //
+    // ```markdown
+    // <div
+    // ```
+    //
+    // Inlcudes `lineEnding`, `htmlFlowData`.
+    htmlFlow: "htmlFlow",
+    htmlFlowData: "htmlFlowData",
+    // HTML in text (the tag in `a <i> b`).
+    // Includes `lineEnding`, `htmlTextData`.
+    htmlText: "htmlText",
+    htmlTextData: "htmlTextData",
+    // Whole image (`![alpha](bravo)`, `![alpha][bravo]`, `![alpha][]`, or
+    // `![alpha]`).
+    // Includes `label` and an optional `resource` or `reference`.
+    image: "image",
+    // Whole link label (`[*alpha*]`).
+    // Includes `labelLink` or `labelImage`, `labelText`, and `labelEnd`.
+    label: "label",
+    // Text in an label (`*alpha*`).
+    // Includes text.
+    labelText: "labelText",
+    // Start a link label (`[`).
+    // Includes a `labelMarker`.
+    labelLink: "labelLink",
+    // Start an image label (`![`).
+    // Includes `labelImageMarker` and `labelMarker`.
+    labelImage: "labelImage",
+    // Marker of a label (`[` or `]`).
+    labelMarker: "labelMarker",
+    // Marker to start an image (`!`).
+    labelImageMarker: "labelImageMarker",
+    // End a label (`]`).
+    // Includes `labelMarker`.
+    labelEnd: "labelEnd",
+    // Whole link (`[alpha](bravo)`, `[alpha][bravo]`, `[alpha][]`, or `[alpha]`).
+    // Includes `label` and an optional `resource` or `reference`.
+    link: "link",
+    // Whole paragraph:
+    //
+    // ```markdown
+    // alpha
+    // bravo.
+    // ```
+    //
+    // Includes text.
+    paragraph: "paragraph",
+    // A reference (`[alpha]` or `[]`).
+    // Includes `referenceMarker` and an optional `referenceString`.
+    reference: "reference",
+    // A reference marker (`[` or `]`).
+    referenceMarker: "referenceMarker",
+    // Reference text (`alpha`).
+    // Includes string.
+    referenceString: "referenceString",
+    // A resource (`(https://example.com "alpha")`).
+    // Includes `resourceMarker`, an optional `resourceDestination` with an optional
+    // `whitespace` and `resourceTitle`.
+    resource: "resource",
+    // A resource destination (`https://example.com`).
+    // Includes `resourceDestinationLiteral` or `resourceDestinationRaw`.
+    resourceDestination: "resourceDestination",
+    // A literal resource destination (`<https://example.com>`).
+    // Includes `resourceDestinationLiteralMarker` and optionally
+    // `resourceDestinationString`.
+    resourceDestinationLiteral: "resourceDestinationLiteral",
+    // A resource destination marker (`<` or `>`).
+    resourceDestinationLiteralMarker: "resourceDestinationLiteralMarker",
+    // A raw resource destination (`https://example.com`).
+    // Includes `resourceDestinationString`.
+    resourceDestinationRaw: "resourceDestinationRaw",
+    // Resource destination text (`https://example.com`).
+    // Includes string.
+    resourceDestinationString: "resourceDestinationString",
+    // A resource marker (`(` or `)`).
+    resourceMarker: "resourceMarker",
+    // A resource title (`"alpha"`, `'alpha'`, or `(alpha)`).
+    // Includes `resourceTitleMarker` and optionally `resourceTitleString`.
+    resourceTitle: "resourceTitle",
+    // A resource title marker (`"`, `'`, `(`, or `)`).
+    resourceTitleMarker: "resourceTitleMarker",
+    // Resource destination title (`alpha`).
+    // Includes string.
+    resourceTitleString: "resourceTitleString",
+    // Whole setext heading:
+    //
+    // ```markdown
+    // alpha
+    // bravo
+    // =====
+    // ```
+    //
+    // Includes `setextHeadingText`, `lineEnding`, `linePrefix`, and
+    // `setextHeadingLine`.
+    setextHeading: "setextHeading",
+    // Content in a setext heading (`alpha\nbravo`).
+    // Includes text.
+    setextHeadingText: "setextHeadingText",
+    // Underline in a setext heading, including whitespace suffix (`==`).
+    // Includes `setextHeadingLineSequence`.
+    setextHeadingLine: "setextHeadingLine",
+    // Sequence of equals or dash characters in underline in a setext heading (`-`).
+    setextHeadingLineSequence: "setextHeadingLineSequence",
+    // Strong (`**alpha**`).
+    // Includes `strongSequence` and `strongText`.
+    strong: "strong",
+    // Sequence of strong markers (`**` or `__`).
+    strongSequence: "strongSequence",
+    // Strong text (`alpha`).
+    // Includes text.
+    strongText: "strongText",
+    // Whole thematic break:
+    //
+    // ```markdown
+    // * * *
+    // ```
+    //
+    // Includes `thematicBreakSequence` and `whitespace`.
+    thematicBreak: "thematicBreak",
+    // A sequence of one or more thematic break markers (`***`).
+    thematicBreakSequence: "thematicBreakSequence",
+    // Whole block quote:
+    //
+    // ```markdown
+    // > a
+    // >
+    // > b
+    // ```
+    //
+    // Includes `blockQuotePrefix` and flow.
+    blockQuote: "blockQuote",
+    // The `>` or `> ` of a block quote.
+    blockQuotePrefix: "blockQuotePrefix",
+    // The `>` of a block quote prefix.
+    blockQuoteMarker: "blockQuoteMarker",
+    // The optional ` ` of a block quote prefix.
+    blockQuotePrefixWhitespace: "blockQuotePrefixWhitespace",
+    // Whole ordered list:
+    //
+    // ```markdown
+    // 1. a
+    //    b
+    // ```
+    //
+    // Includes `listItemPrefix`, flow, and optionally  `listItemIndent` on further
+    // lines.
+    listOrdered: "listOrdered",
+    // Whole unordered list:
+    //
+    // ```markdown
+    // - a
+    //   b
+    // ```
+    //
+    // Includes `listItemPrefix`, flow, and optionally  `listItemIndent` on further
+    // lines.
+    listUnordered: "listUnordered",
+    // The indent of further list item lines.
+    listItemIndent: "listItemIndent",
+    // A marker, as in, `*`, `+`, `-`, `.`, or `)`.
+    listItemMarker: "listItemMarker",
+    // The thing that starts a list item, such as `1. `.
+    // Includes `listItemValue` if ordered, `listItemMarker`, and
+    // `listItemPrefixWhitespace` (unless followed by a line ending).
+    listItemPrefix: "listItemPrefix",
+    // The whitespace after a marker.
+    listItemPrefixWhitespace: "listItemPrefixWhitespace",
+    // The numerical value of an ordered item.
+    listItemValue: "listItemValue",
+    // Internal types used for subtokenizers, compiled away
+    chunkDocument: "chunkDocument",
+    chunkContent: "chunkContent",
+    chunkFlow: "chunkFlow",
+    chunkText: "chunkText",
+    chunkString: "chunkString"
+  }
+);
+
+// node_modules/.pnpm/get-east-asian-width@1.7.0/node_modules/get-east-asian-width/lookup-data.js
+var ambiguousMinimalCodePoint = 161;
+var ambiguousMaximumCodePoint = 1114109;
+var ambiguousRanges = [161, 161, 164, 164, 167, 168, 170, 170, 173, 174, 176, 180, 182, 186, 188, 191, 198, 198, 208, 208, 215, 216, 222, 225, 230, 230, 232, 234, 236, 237, 240, 240, 242, 243, 247, 250, 252, 252, 254, 254, 257, 257, 273, 273, 275, 275, 283, 283, 294, 295, 299, 299, 305, 307, 312, 312, 319, 322, 324, 324, 328, 331, 333, 333, 338, 339, 358, 359, 363, 363, 462, 462, 464, 464, 466, 466, 468, 468, 470, 470, 472, 472, 474, 474, 476, 476, 593, 593, 609, 609, 708, 708, 711, 711, 713, 715, 717, 717, 720, 720, 728, 731, 733, 733, 735, 735, 768, 879, 913, 929, 931, 937, 945, 961, 963, 969, 1025, 1025, 1040, 1103, 1105, 1105, 8208, 8208, 8211, 8214, 8216, 8217, 8220, 8221, 8224, 8226, 8228, 8231, 8240, 8240, 8242, 8243, 8245, 8245, 8251, 8251, 8254, 8254, 8308, 8308, 8319, 8319, 8321, 8324, 8364, 8364, 8451, 8451, 8453, 8453, 8457, 8457, 8467, 8467, 8470, 8470, 8481, 8482, 8486, 8486, 8491, 8491, 8531, 8532, 8539, 8542, 8544, 8555, 8560, 8569, 8585, 8585, 8592, 8601, 8632, 8633, 8658, 8658, 8660, 8660, 8679, 8679, 8704, 8704, 8706, 8707, 8711, 8712, 8715, 8715, 8719, 8719, 8721, 8721, 8725, 8725, 8730, 8730, 8733, 8736, 8739, 8739, 8741, 8741, 8743, 8748, 8750, 8750, 8756, 8759, 8764, 8765, 8776, 8776, 8780, 8780, 8786, 8786, 8800, 8801, 8804, 8807, 8810, 8811, 8814, 8815, 8834, 8835, 8838, 8839, 8853, 8853, 8857, 8857, 8869, 8869, 8895, 8895, 8978, 8978, 9312, 9449, 9451, 9547, 9552, 9587, 9600, 9615, 9618, 9621, 9632, 9633, 9635, 9641, 9650, 9651, 9654, 9655, 9660, 9661, 9664, 9665, 9670, 9672, 9675, 9675, 9678, 9681, 9698, 9701, 9711, 9711, 9733, 9734, 9737, 9737, 9742, 9743, 9756, 9756, 9758, 9758, 9792, 9792, 9794, 9794, 9824, 9825, 9827, 9829, 9831, 9834, 9836, 9837, 9839, 9839, 9886, 9887, 9919, 9919, 9926, 9933, 9935, 9939, 9941, 9953, 9955, 9955, 9960, 9961, 9963, 9969, 9972, 9972, 9974, 9977, 9979, 9980, 9982, 9983, 10045, 10045, 10102, 10111, 11094, 11097, 12872, 12879, 57344, 63743, 65024, 65039, 65533, 65533, 127232, 127242, 127248, 127277, 127280, 127337, 127344, 127373, 127375, 127376, 127387, 127404, 917760, 917999, 983040, 1048573, 1048576, 1114109];
+var fullwidthMinimalCodePoint = 12288;
+var fullwidthMaximumCodePoint = 65510;
+var fullwidthRanges = [12288, 12288, 65281, 65376, 65504, 65510];
+var halfwidthMinimalCodePoint = 8361;
+var halfwidthMaximumCodePoint = 65518;
+var halfwidthRanges = [8361, 8361, 65377, 65470, 65474, 65479, 65482, 65487, 65490, 65495, 65498, 65500, 65512, 65518];
+var narrowMinimalCodePoint = 32;
+var narrowMaximumCodePoint = 10630;
+var narrowRanges = [32, 126, 162, 163, 165, 166, 172, 172, 175, 175, 10214, 10221, 10629, 10630];
+var wideMinimalCodePoint = 4352;
+var wideMaximumCodePoint = 262141;
+var wideRanges = [4352, 4447, 8986, 8987, 9001, 9002, 9193, 9196, 9200, 9200, 9203, 9203, 9725, 9726, 9748, 9749, 9776, 9783, 9800, 9811, 9855, 9855, 9866, 9871, 9875, 9875, 9889, 9889, 9898, 9899, 9917, 9918, 9924, 9925, 9934, 9934, 9940, 9940, 9962, 9962, 9970, 9971, 9973, 9973, 9978, 9978, 9981, 9981, 9989, 9989, 9994, 9995, 10024, 10024, 10060, 10060, 10062, 10062, 10067, 10069, 10071, 10071, 10133, 10135, 10160, 10160, 10175, 10175, 11035, 11036, 11088, 11088, 11093, 11093, 11904, 11929, 11931, 12019, 12032, 12245, 12272, 12287, 12289, 12350, 12353, 12438, 12441, 12543, 12549, 12591, 12593, 12686, 12688, 12773, 12783, 12830, 12832, 12871, 12880, 42124, 42128, 42182, 43360, 43388, 44032, 55203, 63744, 64255, 65040, 65049, 65072, 65106, 65108, 65126, 65128, 65131, 94176, 94180, 94192, 94198, 94208, 101594, 101631, 101664, 101760, 101874, 101888, 102801, 102816, 102866, 110576, 110579, 110581, 110587, 110589, 110590, 110592, 110888, 110898, 110898, 110928, 110930, 110933, 110933, 110948, 110952, 110960, 111355, 119552, 119638, 119648, 119670, 126980, 126980, 127183, 127183, 127374, 127374, 127377, 127386, 127406, 127406, 127488, 127490, 127504, 127547, 127552, 127560, 127568, 127569, 127584, 127589, 127744, 127776, 127789, 127797, 127799, 127868, 127870, 127891, 127904, 127946, 127951, 127955, 127968, 127984, 127988, 127988, 127992, 128062, 128064, 128064, 128066, 128252, 128255, 128317, 128331, 128334, 128336, 128359, 128378, 128378, 128405, 128406, 128420, 128420, 128507, 128591, 128640, 128709, 128716, 128716, 128720, 128722, 128725, 128729, 128732, 128735, 128747, 128748, 128756, 128764, 128986, 128986, 128992, 129003, 129008, 129008, 129292, 129338, 129340, 129349, 129351, 129535, 129648, 129660, 129664, 129734, 129736, 129736, 129740, 129757, 129759, 129771, 129775, 129786, 131072, 196605, 196608, 262141];
+
+// node_modules/.pnpm/get-east-asian-width@1.7.0/node_modules/get-east-asian-width/utilities.js
+var isInRange = (ranges, codePoint) => {
+  let low = 0;
+  let high = Math.floor(ranges.length / 2) - 1;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    const i = mid * 2;
+    if (codePoint < ranges[i]) {
+      high = mid - 1;
+    } else if (codePoint > ranges[i + 1]) {
+      low = mid + 1;
+    } else {
+      return true;
+    }
+  }
+  return false;
+};
+
+// node_modules/.pnpm/get-east-asian-width@1.7.0/node_modules/get-east-asian-width/lookup.js
+var commonCjkCodePoint = 19968;
+var [wideFastPathStart, wideFastPathEnd] = /* @__PURE__ */ findWideFastPathRange(wideRanges);
+function findWideFastPathRange(ranges) {
+  let fastPathStart = ranges[0];
+  let fastPathEnd = ranges[1];
+  for (let index2 = 0; index2 < ranges.length; index2 += 2) {
+    const start = ranges[index2];
+    const end = ranges[index2 + 1];
+    if (commonCjkCodePoint >= start && commonCjkCodePoint <= end) {
+      return [start, end];
+    }
+    if (end - start > fastPathEnd - fastPathStart) {
+      fastPathStart = start;
+      fastPathEnd = end;
+    }
+  }
+  return [fastPathStart, fastPathEnd];
+}
+var isAmbiguous = (codePoint) => {
+  if (codePoint < ambiguousMinimalCodePoint || codePoint > ambiguousMaximumCodePoint) {
+    return false;
+  }
+  return isInRange(ambiguousRanges, codePoint);
+};
+var isFullwidth = (codePoint) => {
+  if (codePoint < fullwidthMinimalCodePoint || codePoint > fullwidthMaximumCodePoint) {
+    return false;
+  }
+  return isInRange(fullwidthRanges, codePoint);
+};
+var isHalfwidth = (codePoint) => {
+  if (codePoint < halfwidthMinimalCodePoint || codePoint > halfwidthMaximumCodePoint) {
+    return false;
+  }
+  return isInRange(halfwidthRanges, codePoint);
+};
+var isNarrow = (codePoint) => {
+  if (codePoint < narrowMinimalCodePoint || codePoint > narrowMaximumCodePoint) {
+    return false;
+  }
+  return isInRange(narrowRanges, codePoint);
+};
+var isWide = (codePoint) => {
+  if (codePoint >= wideFastPathStart && codePoint <= wideFastPathEnd) {
+    return true;
+  }
+  if (codePoint < wideMinimalCodePoint || codePoint > wideMaximumCodePoint) {
+    return false;
+  }
+  return isInRange(wideRanges, codePoint);
+};
+function getCategory(codePoint) {
+  if (isAmbiguous(codePoint)) {
+    return "ambiguous";
+  }
+  if (isFullwidth(codePoint)) {
+    return "fullwidth";
+  }
+  if (isHalfwidth(codePoint)) {
+    return "halfwidth";
+  }
+  if (isNarrow(codePoint)) {
+    return "narrow";
+  }
+  if (isWide(codePoint)) {
+    return "wide";
+  }
+  return "neutral";
+}
+
+// node_modules/.pnpm/get-east-asian-width@1.7.0/node_modules/get-east-asian-width/index.js
+function validate(codePoint) {
+  if (!Number.isSafeInteger(codePoint)) {
+    throw new TypeError(`Expected a code point, got \`${typeof codePoint}\`.`);
+  }
+}
+function eastAsianWidthType(codePoint) {
+  validate(codePoint);
+  return getCategory(codePoint);
+}
+
+// node_modules/.pnpm/micromark-extension-cjk-fri_cd1452d885724e7a9af15aa2ffe4c255/node_modules/micromark-extension-cjk-friendly-util/dist/characterWithNonBmp.js
+function isEmoji(uc) {
+  return new RegExp("^\\p{Emoji_Presentation}", "u").test(String.fromCodePoint(uc));
+}
+function cjkOrIvs(uc) {
+  if (!uc || uc < 4352) return false;
+  switch (eastAsianWidthType(uc)) {
+    case "fullwidth":
+    case "halfwidth":
+      return true;
+    case "wide":
+      return !isEmoji(uc);
+    case "narrow":
+      return false;
+    case "ambiguous":
+      return 917760 <= uc && uc <= 917999 ? null : false;
+    case "neutral":
+      return new RegExp("^\\p{sc=Hangul}", "u").test(String.fromCodePoint(uc));
+  }
+}
+function isCjkAmbiguousPunctuation(main2, vs) {
+  if (vs !== 65025 || !main2 || main2 < 8216) return false;
+  return main2 === 8216 || main2 === 8217 || main2 === 8220 || main2 === 8221;
+}
+function nonEmojiGeneralUseVS(code3) {
+  return code3 !== null && code3 >= 65024 && code3 <= 65038;
+}
+var unicodePunctuation2 = regexCheck2(new RegExp("\\p{P}|\\p{S}", "u"));
+var unicodeWhitespace2 = regexCheck2(/\s/);
+function regexCheck2(regex) {
+  return check3;
+  function check3(code3) {
+    return code3 !== null && code3 > -1 && regex.test(String.fromCodePoint(code3));
+  }
+}
+
+// node_modules/.pnpm/micromark-extension-cjk-fri_cd1452d885724e7a9af15aa2ffe4c255/node_modules/micromark-extension-cjk-friendly-util/dist/categoryUtil.js
+function isUnicodeWhitespace(category) {
+  return Boolean(category & constants.characterGroupWhitespace);
+}
+function isNonCjkPunctuation(category) {
+  return (category & constantsEx.cjkPunctuation) === constants.characterGroupPunctuation;
+}
+function isCjk(category) {
+  return Boolean(category & constantsEx.cjk);
+}
+function isCjkOrIvs(category) {
+  return Boolean(category & constantsEx.cjkOrIvs);
+}
+function isNonEmojiGeneralUseVS(category) {
+  return category === constantsEx.nonEmojiGeneralUseVS;
+}
+function isSpaceOrPunctuation(category) {
+  return Boolean(category & constantsEx.spaceOrPunctuation);
+}
+
+// node_modules/.pnpm/micromark-extension-cjk-fri_cd1452d885724e7a9af15aa2ffe4c255/node_modules/micromark-extension-cjk-friendly-util/dist/classifyCharacter.js
+var constantsEx;
+(function(_constantsEx) {
+  _constantsEx.spaceOrPunctuation = 3;
+  _constantsEx.cjk = 4096;
+  _constantsEx.cjkPunctuation = 4098;
+  _constantsEx.ivs = 8192;
+  _constantsEx.cjkOrIvs = 12288;
+  _constantsEx.nonEmojiGeneralUseVS = 16384;
+  _constantsEx.variationSelector = 24576;
+  _constantsEx.ivsToCjkRightShift = 1;
+})(constantsEx || (constantsEx = {}));
+function classifyCharacter2(code3) {
+  if (code3 === codes.eof || markdownLineEndingOrSpace(code3) || unicodeWhitespace2(code3)) return constants.characterGroupWhitespace;
+  let value = 0;
+  if (code3 >= 4352) {
+    if (nonEmojiGeneralUseVS(code3)) return constantsEx.nonEmojiGeneralUseVS;
+    switch (cjkOrIvs(code3)) {
+      case null:
+        return constantsEx.ivs;
+      case true:
+        value |= constantsEx.cjk;
+        break;
+    }
+  }
+  if (unicodePunctuation2(code3)) value |= constants.characterGroupPunctuation;
+  return value;
+}
+function classifyPrecedingCharacter(before, get2Previous, previous3) {
+  if (!isNonEmojiGeneralUseVS(before)) return before;
+  const twoPrevious = get2Previous();
+  const twoBefore = classifyCharacter2(twoPrevious);
+  return !twoPrevious || isUnicodeWhitespace(twoBefore) ? before : isCjkAmbiguousPunctuation(twoPrevious, previous3) ? constantsEx.cjkPunctuation : stripIvs(twoBefore);
+}
+function stripIvs(twoBefore) {
+  return twoBefore & ~constantsEx.ivs;
+}
+
+// node_modules/.pnpm/micromark-extension-cjk-fri_cd1452d885724e7a9af15aa2ffe4c255/node_modules/micromark-extension-cjk-friendly-util/dist/codeUtil.js
+function isCodeHighSurrogate(code3) {
+  return Boolean(code3 && code3 >= 55296 && code3 <= 56319);
+}
+function isCodeLowSurrogate(code3) {
+  return Boolean(code3 && code3 >= 56320 && code3 <= 57343);
+}
+function tryGetGenuinePreviousCode(code3, nowPoint, sliceSerialize) {
+  if (nowPoint._bufferIndex < 2) return code3;
+  const previousCandidate = sliceSerialize({
+    start: {
+      ...nowPoint,
+      _bufferIndex: nowPoint._bufferIndex - 2
+    },
+    end: nowPoint
+  }).codePointAt(0);
+  return previousCandidate && previousCandidate >= 65536 ? previousCandidate : code3;
+}
+function tryGetCodeTwoBefore(previousCode, nowPoint, sliceSerialize) {
+  const previousWidth = previousCode >= 65536 ? 2 : 1;
+  if (nowPoint._bufferIndex < 1 + previousWidth) return null;
+  const idealStart = nowPoint._bufferIndex - previousWidth - 2;
+  const twoPreviousBuffer = sliceSerialize({
+    start: {
+      ...nowPoint,
+      _bufferIndex: idealStart >= 0 ? idealStart : 0
+    },
+    end: {
+      ...nowPoint,
+      _bufferIndex: nowPoint._bufferIndex - previousWidth
+    }
+  });
+  const twoPreviousLast = twoPreviousBuffer.charCodeAt(twoPreviousBuffer.length - 1);
+  if (Number.isNaN(twoPreviousLast)) return null;
+  if (twoPreviousBuffer.length < 2 || twoPreviousLast < 56320 || 57343 < twoPreviousLast) return twoPreviousLast;
+  const twoPreviousCandidate = twoPreviousBuffer.codePointAt(0);
+  if (twoPreviousCandidate && twoPreviousCandidate >= 65536) return twoPreviousCandidate;
+  return twoPreviousLast;
+}
+var TwoPreviousCode = class {
+  cachedValue = void 0;
+  /**
+  * @see {@link tryGetCodeTwoBefore}
+  *
+  * @param previousCode a previous code point. Should be greater than 65,535 if it represents a [Supplementary Character](https://www.unicode.org/glossary/#supplementary_character).
+  * @param nowPoint `this.now()` (`this` = `TokenizeContext`)
+  * @param sliceSerialize `this.sliceSerialize` (`this` = `TokenizeContext`)
+  */
+  constructor(previousCode, nowPoint, sliceSerialize) {
+    this.previousCode = previousCode;
+    this.nowPoint = nowPoint;
+    this.sliceSerialize = sliceSerialize;
+  }
+  /**
+  * Returns the return value of {@link tryGetCodeTwoBefore}.
+  *
+  * If the value has not been computed yet, it will be computed and cached.
+  *
+  * @see {@link tryGetCodeTwoBefore}
+  *
+  * @returns a value greater than 65,535 if the code point two positions before represents a [Supplementary Character](https://www.unicode.org/glossary/#supplementary_character), a value less than 65,536 for a [BMP Character](https://www.unicode.org/glossary/#bmp_character), or `null` if not found
+  */
+  value() {
+    if (this.cachedValue === void 0) this.cachedValue = tryGetCodeTwoBefore(this.previousCode, this.nowPoint, this.sliceSerialize);
+    return this.cachedValue;
+  }
+};
+function tryGetGenuineNextCode(code3, nowPoint, sliceSerialize) {
+  const nextCandidate = sliceSerialize({
+    start: nowPoint,
+    end: {
+      ...nowPoint,
+      _bufferIndex: nowPoint._bufferIndex + 2
+    }
+  }).codePointAt(0);
+  return nextCandidate && nextCandidate >= 65536 ? nextCandidate : code3;
+}
+
+// node_modules/.pnpm/micromark-extension-cjk-fri_e1010b9ccded8db2c09aa7c80f806d77/node_modules/micromark-extension-cjk-friendly/dist/ext/attention.js
+var attention4 = {
+  name: "attention",
+  resolveAll: resolveAllAttention2,
+  tokenize: tokenizeAttention2
+};
+function resolveAllAttention2(events2, context) {
+  let index2 = -1;
+  let open2;
+  let group;
+  let text6;
+  let openingSequence;
+  let closingSequence;
+  let use;
+  let nextEvents;
+  let offset;
+  while (++index2 < events2.length) if (events2[index2][0] === "enter" && events2[index2][1].type === "attentionSequence" && events2[index2][1]._close) {
+    open2 = index2;
+    while (open2--) if (events2[open2][0] === "exit" && events2[open2][1].type === "attentionSequence" && events2[open2][1]._open && context.sliceSerialize(events2[open2][1]).charCodeAt(0) === context.sliceSerialize(events2[index2][1]).charCodeAt(0)) {
+      if ((events2[open2][1]._close || events2[index2][1]._open) && (events2[index2][1].end.offset - events2[index2][1].start.offset) % 3 && !((events2[open2][1].end.offset - events2[open2][1].start.offset + events2[index2][1].end.offset - events2[index2][1].start.offset) % 3)) continue;
+      use = events2[open2][1].end.offset - events2[open2][1].start.offset > 1 && events2[index2][1].end.offset - events2[index2][1].start.offset > 1 ? 2 : 1;
+      const start = { ...events2[open2][1].end };
+      const end = { ...events2[index2][1].start };
+      movePoint2(start, -use);
+      movePoint2(end, use);
+      openingSequence = {
+        type: use > 1 ? types.strongSequence : types.emphasisSequence,
+        start,
+        end: { ...events2[open2][1].end }
+      };
+      closingSequence = {
+        type: use > 1 ? types.strongSequence : types.emphasisSequence,
+        start: { ...events2[index2][1].start },
+        end
+      };
+      text6 = {
+        type: use > 1 ? types.strongText : types.emphasisText,
+        start: { ...events2[open2][1].end },
+        end: { ...events2[index2][1].start }
+      };
+      group = {
+        type: use > 1 ? types.strong : types.emphasis,
+        start: { ...openingSequence.start },
+        end: { ...closingSequence.end }
+      };
+      events2[open2][1].end = { ...openingSequence.start };
+      events2[index2][1].start = { ...closingSequence.end };
+      nextEvents = [];
+      if (events2[open2][1].end.offset - events2[open2][1].start.offset) nextEvents = push(nextEvents, [[
+        "enter",
+        events2[open2][1],
+        context
+      ], [
+        "exit",
+        events2[open2][1],
+        context
+      ]]);
+      nextEvents = push(nextEvents, [
+        [
+          "enter",
+          group,
+          context
+        ],
+        [
+          "enter",
+          openingSequence,
+          context
+        ],
+        [
+          "exit",
+          openingSequence,
+          context
+        ],
+        [
+          "enter",
+          text6,
+          context
+        ]
+      ]);
+      ok(context.parser.constructs.insideSpan.null, "expected `insideSpan` to be populated");
+      nextEvents = push(nextEvents, resolveAll(context.parser.constructs.insideSpan.null, events2.slice(open2 + 1, index2), context));
+      nextEvents = push(nextEvents, [
+        [
+          "exit",
+          text6,
+          context
+        ],
+        [
+          "enter",
+          closingSequence,
+          context
+        ],
+        [
+          "exit",
+          closingSequence,
+          context
+        ],
+        [
+          "exit",
+          group,
+          context
+        ]
+      ]);
+      if (events2[index2][1].end.offset - events2[index2][1].start.offset) {
+        offset = 2;
+        nextEvents = push(nextEvents, [[
+          "enter",
+          events2[index2][1],
+          context
+        ], [
+          "exit",
+          events2[index2][1],
+          context
+        ]]);
+      } else offset = 0;
+      splice(events2, open2 - 1, index2 - open2 + 3, nextEvents);
+      index2 = open2 + nextEvents.length - offset - 2;
+      break;
+    }
+  }
+  index2 = -1;
+  while (++index2 < events2.length) if (events2[index2][1].type === "attentionSequence") events2[index2][1].type = "data";
+  return events2;
+}
+function tokenizeAttention2(effects, ok$1) {
+  const attentionMarkers2 = this.parser.constructs.attentionMarkers.null;
+  const { now, sliceSerialize, previous: tentativePrevious } = this;
+  const previous3 = isCodeLowSurrogate(tentativePrevious) ? tryGetGenuinePreviousCode(tentativePrevious, now(), sliceSerialize) : tentativePrevious;
+  const before = classifyCharacter2(previous3);
+  const twoPrevious = new TwoPreviousCode(previous3, now(), sliceSerialize);
+  const beforePrimary = classifyPrecedingCharacter(before, twoPrevious.value.bind(twoPrevious), previous3);
+  let marker;
+  return start;
+  function start(code3) {
+    ok(code3 === codes.asterisk || code3 === codes.underscore, "expected asterisk or underscore");
+    marker = code3;
+    effects.enter("attentionSequence");
+    return inside(code3);
+  }
+  function inside(code3) {
+    if (code3 === marker) {
+      effects.consume(code3);
+      return inside;
+    }
+    const token = effects.exit("attentionSequence");
+    const next = isCodeHighSurrogate(code3) ? tryGetGenuineNextCode(code3, now(), sliceSerialize) : code3;
+    const after = classifyCharacter2(next);
+    ok(attentionMarkers2, "expected `attentionMarkers` to be populated");
+    const beforeNonCjkPunctuation = isNonCjkPunctuation(beforePrimary);
+    const beforeCoreAttentionMarker = previous3 === codes.asterisk || previous3 === codes.underscore;
+    const beforeSpaceOrNonCjkPunctuation = beforeNonCjkPunctuation || isUnicodeWhitespace(beforePrimary) || beforeCoreAttentionMarker;
+    const afterNonCjkPunctuation = isNonCjkPunctuation(after);
+    const afterCoreAttentionMarker = code3 === codes.asterisk || code3 === codes.underscore;
+    const afterSpaceOrNonCjkPunctuation = afterNonCjkPunctuation || isUnicodeWhitespace(after) || afterCoreAttentionMarker;
+    const beforeCjkOrIvs = isCjkOrIvs(beforePrimary);
+    const open2 = !afterSpaceOrNonCjkPunctuation || afterNonCjkPunctuation && (beforeSpaceOrNonCjkPunctuation || beforeCjkOrIvs) || attentionMarkers2.includes(code3) && code3 !== codes.asterisk && code3 !== codes.underscore;
+    const close = !beforeSpaceOrNonCjkPunctuation || beforeNonCjkPunctuation && (afterSpaceOrNonCjkPunctuation || isCjk(after)) || attentionMarkers2.includes(previous3) && previous3 !== codes.asterisk && previous3 !== codes.underscore;
+    token._open = Boolean(marker === codes.asterisk ? open2 : open2 && (isSpaceOrPunctuation(beforePrimary) || !close));
+    token._close = Boolean(marker === codes.asterisk ? close : close && (isSpaceOrPunctuation(after) || !open2));
+    return ok$1(code3);
+  }
+}
+function movePoint2(point3, offset) {
+  point3.column += offset;
+  point3.offset += offset;
+  point3._bufferIndex += offset;
+}
+
+// node_modules/.pnpm/micromark-extension-cjk-fri_e1010b9ccded8db2c09aa7c80f806d77/node_modules/micromark-extension-cjk-friendly/dist/index.js
+function cjkFriendlyExtension() {
+  return {
+    text: {
+      [codes.asterisk]: attention4,
+      [codes.underscore]: attention4
+    },
+    insideSpan: { null: [attention4] }
+  };
+}
+
+// node_modules/.pnpm/remark-cjk-friendly@2.3.4_@_dc151b6e808f677a3364b154626d2968/node_modules/remark-cjk-friendly/dist/parseOnly.js
+function remarkCjkFriendly() {
+  const data = this.data();
+  (data.micromarkExtensions || (data.micromarkExtensions = [])).push(cjkFriendlyExtension());
+}
+
+// node_modules/.pnpm/mdast-util-to-markdown-cjk-_6dd726f0432f0c5a6f4fb0980e95d06b/node_modules/mdast-util-to-markdown-cjk-friendly/dist/phrasing-D74LUlZv.mjs
+function firstCharacter2(value) {
+  return value[Symbol.iterator]().next().value ?? "";
+}
+function lastCharacter2(value, end = value.length) {
+  if (end === 0) return "";
+  const lastCodeUnit = value.charCodeAt(end - 1);
+  if (lastCodeUnit < 56320 || lastCodeUnit >= 57344 || end === 1 || (value.codePointAt(end - 2) ?? 0) < 65536) return value[end - 1];
+  return value.slice(end - 2, end);
+}
+function classifyBefore(value) {
+  const character = lastCharacter2(value);
+  const current = character.codePointAt(0) ?? null;
+  const kind = classifyCharacter2(current);
+  return current !== null && isNonEmojiGeneralUseVS(kind) ? classifyPrecedingCharacter(kind, () => lastCharacter2(value, value.length - character.length).codePointAt(0) ?? null, current) : kind;
+}
+function sides(before, after, marker) {
+  const beforePunctuation = isNonCjkPunctuation(before);
+  const afterPunctuation = isNonCjkPunctuation(after);
+  const beforeSpaceOrPunctuation = beforePunctuation || isUnicodeWhitespace(before);
+  const afterSpaceOrPunctuation = afterPunctuation || isUnicodeWhitespace(after);
+  const open2 = !afterSpaceOrPunctuation || afterPunctuation && (beforeSpaceOrPunctuation || isCjkOrIvs(before));
+  const close = !beforeSpaceOrPunctuation || beforePunctuation && (afterSpaceOrPunctuation || isCjk(after));
+  return {
+    open: marker === "_" ? open2 && (isSpaceOrPunctuation(before) || !close) : open2,
+    close: marker === "_" ? close && (isSpaceOrPunctuation(after) || !open2) : close
+  };
+}
+function attentionSides(before, after, marker, cjk) {
+  if (cjk) return sides(classifyBefore(before), classifyCharacter2(after.codePointAt(0) ?? null), marker);
+  const previous3 = classifyCharacter(lastCharacter2(before).codePointAt(0) ?? null);
+  const next = classifyCharacter(after.codePointAt(0) ?? null);
+  const open2 = !next || next === 2 && Boolean(previous3);
+  const close = !previous3 || previous3 === 2 && Boolean(next);
+  return {
+    open: marker === "_" ? open2 && (Boolean(previous3) || !close) : open2,
+    close: marker === "_" ? close && (Boolean(next) || !open2) : close
+  };
+}
+function fallback(outside, inside, marker) {
+  if (outside === void 0) return inside === void 0 ? {
+    inside: marker === "_",
+    outside: marker === "_"
+  } : inside === 1 ? {
+    inside: true,
+    outside: true
+  } : {
+    inside: false,
+    outside: true
+  };
+  if (outside === 1) return {
+    inside: inside === 1,
+    outside: inside === 1
+  };
+  return {
+    inside: inside === 1,
+    outside: false
+  };
+}
+function encodeInfo2(before, after, marker, opening, cjk) {
+  const beforeKind = classifyBefore(before);
+  const afterKind = classifyCharacter2(after.codePointAt(0) ?? null);
+  if (!cjk || !isCjkOrIvs(beforeKind) && !isCjkOrIvs(afterKind)) {
+    const previous3 = cjk ? commonMarkKind(beforeKind) : classifyCharacter(lastCharacter2(before).codePointAt(0) ?? null);
+    const next = cjk ? commonMarkKind(afterKind) : classifyCharacter(after.codePointAt(0) ?? null);
+    return opening ? fallback(previous3, next, marker) : fallback(next, previous3, marker);
+  }
+  for (const candidate of [
+    {
+      inside: false,
+      outside: false
+    },
+    {
+      inside: true,
+      outside: false
+    },
+    {
+      inside: false,
+      outside: true
+    },
+    {
+      inside: true,
+      outside: true
+    }
+  ]) {
+    const encodedBefore = opening ? candidate.outside : candidate.inside;
+    const encodedAfter = opening ? candidate.inside : candidate.outside;
+    const forms = sides(encodedBefore ? classifyCharacter2(";".codePointAt(0) ?? null) : beforeKind, encodedAfter ? classifyCharacter2("&".codePointAt(0) ?? null) : afterKind, marker);
+    if (opening ? forms.open : forms.close) return candidate;
+  }
+  return {
+    inside: true,
+    outside: true
+  };
+}
+function commonMarkKind(kind) {
+  return isUnicodeWhitespace(kind) ? 1 : isNonCjkPunctuation(kind) ? 2 : void 0;
+}
+function cjkFriendlyAttention(handle2) {
+  const attention5 = handle2.attention;
+  if (!attention5) throw new Error("Expected a handler with the attention API");
+  const result = (node2, parent, state2, info) => {
+    install(state2);
+    return handle2(node2, parent, state2, info);
+  };
+  result.peek = handle2.peek;
+  result.attention = (node2, state2) => ({
+    ...attention5(node2, state2),
+    cjkFriendly: true
+  });
+  return result;
+}
+function install(state2) {
+  state2.containerPhrasing = (parent, info) => containerPhrasing(parent, state2, info);
+}
+function withCjkPhrasing(handle2) {
+  return (node2, parent, state2, info) => {
+    install(state2);
+    return handle2(node2, parent, state2, info);
+  };
+}
+var cjkFriendlyPhrasingHandlers = {
+  root: withCjkPhrasing(handle.root),
+  paragraph: withCjkPhrasing(handle.paragraph),
+  heading: withCjkPhrasing(handle.heading)
+};
+function candidates2(tokens, involved, runOf) {
+  const related = /* @__PURE__ */ new Set();
+  for (const token of tokens) {
+    const siblings = runOf.get(token);
+    if (siblings && token.attention && involved.some((d) => d.attention === token.attention)) for (const sibling of siblings.tokens) related.add(sibling.attention);
+  }
+  const ordered = [];
+  for (const token of tokens) if (token.attention && related.delete(token.attention)) ordered.push(token.attention);
+  return ordered.reverse();
+}
+function check2(tokens, before, after) {
+  const runs = [];
+  const wrong = /* @__PURE__ */ new Map();
+  const runOf = /* @__PURE__ */ new Map();
+  let index2 = 0;
+  while (index2 < tokens.length) {
+    if (!tokens[index2].attention) {
+      index2++;
+      continue;
+    }
+    const marker = tokens[index2].value.charAt(0);
+    let end = index2 + 1;
+    while (end < tokens.length && tokens[end].attention && tokens[end].value.charAt(0) === marker) end++;
+    const group = tokens.slice(index2, end);
+    const { open: open2, close } = attentionSides(index2 ? tokens[index2 - 1].value : before, end < tokens.length ? tokens[end].value : after, marker, group.some((token) => token.attention?.cjk));
+    const run = {
+      tokens: group,
+      markers: [],
+      start: 0,
+      end: 0,
+      open: open2,
+      close,
+      split: marker === "*" || marker === "_"
+    };
+    for (const token of group) {
+      wrong.set(token, [...group]);
+      runOf.set(token, run);
+      for (let size = token.value.length; size > 0; size--) run.markers.push(token);
+    }
+    run.end = run.markers.length;
+    runs.push(run);
+    index2 = end;
+  }
+  pair2(runs, wrong);
+  for (let index3 = 0; index3 < tokens.length; index3++) {
+    const involved = wrong.get(tokens[index3]);
+    if (involved) return {
+      attention: candidates2(tokens, involved, runOf),
+      index: index3
+    };
+  }
+}
+function pair2(runs, wrong) {
+  let index2 = 0;
+  while (index2 < runs.length) {
+    const closer = runs[index2];
+    const marker = closer.tokens[0].value.charAt(0);
+    const closerSize = closer.end - closer.start;
+    let open2 = closer.close && closerSize ? index2 : 0;
+    while (open2--) {
+      const opener = runs[open2];
+      const openerSize = opener.end - opener.start;
+      if (opener.tokens[0].value.charAt(0) === marker && opener.open && openerSize && (closer.split ? !((opener.close || closer.open) && closerSize % 3) || (openerSize + closerSize) % 3 : openerSize === opener.markers.length && openerSize === closerSize)) {
+        const size = closer.split ? openerSize > 1 && closerSize > 1 ? 2 : 1 : closerSize;
+        const opening = opener.markers.slice(opener.end - size, opener.end);
+        const closing = closer.markers.slice(closer.start, closer.start + size);
+        const openToken = opening[0];
+        const closeToken = closing[0];
+        if (openToken === opening[size - 1] && openToken.value.length === size && closeToken === closing[size - 1] && closeToken.value.length === size && openToken.attention === closeToken.attention) {
+          wrong.delete(openToken);
+          wrong.delete(closeToken);
+        } else {
+          const involved = [.../* @__PURE__ */ new Set([...opening, ...closing])];
+          for (const token of involved) wrong.get(token)?.push(...involved);
+        }
+        opener.end -= size;
+        closer.start += size;
+        break;
+      }
+    }
+    if (open2 === -1 || closer.start === closer.end) index2++;
+  }
+}
+function encode2(tokens, start) {
+  const token = tokens[start ? 0 : tokens.length - 1];
+  if (!token || token.attention || !token.value) return;
+  const character = start ? firstCharacter2(token.value) : lastCharacter2(token.value);
+  const reference = `&#x${character.codePointAt(0)?.toString(16).toUpperCase()};`;
+  if (start) token.value = reference + token.value.slice(character.length);
+  else {
+    let value = token.value.slice(0, -character.length);
+    let escapes = 0;
+    while (value.charCodeAt(value.length - 1 - escapes) === 92) escapes++;
+    if (escapes % 2) value += "\\";
+    token.value = value + reference;
+  }
+}
+function attentionSequences2(type2, markers, sizes) {
+  if (!markers.length || !sizes.length) throw new Error(`Cannot serialize ${type2} as attention without markers and sizes`);
+  for (const size of sizes) if (!Number.isSafeInteger(size) || size < 1) throw new Error(`Invalid attention size for ${type2}: ${size}`);
+  const sequences = [];
+  for (const marker of markers) {
+    if (marker.length !== 1 || !asciiPunctuation(marker.charCodeAt(0))) throw new Error(`Invalid attention marker for ${type2}: ${marker}`);
+    for (const size of sizes) sequences.push(marker.repeat(size));
+  }
+  return sequences;
+}
+function htmlKind2(value) {
+  if (value.charCodeAt(0) !== 60) return;
+  const next = value.charCodeAt(1);
+  if (next === 33) {
+    const code4 = value.charCodeAt(2);
+    if (code4 === 45) return 2;
+    if (code4 === 91) return 5;
+    if (asciiAlpha(code4)) return 4;
+    return;
+  }
+  if (next === 63) return 3;
+  const closing = next === 47;
+  const start = closing ? 2 : 1;
+  let end = start;
+  let code3 = value.charCodeAt(end);
+  if (!asciiAlpha(code3)) return;
+  while (code3 === 45 || asciiAlphanumeric(code3)) code3 = value.charCodeAt(++end);
+  const name = value.slice(start, end).toLowerCase();
+  if (!closing && code3 !== 47 && htmlRawNames.includes(name)) return 1;
+  return htmlBlockNames.includes(name) ? 6 : 7;
+}
+function phrasing3(parent, state2, info) {
+  const children = parent.children;
+  const results = [];
+  let before = info.before;
+  state2.indexStack.push(-1);
+  let tracker = state2.createTracker(info);
+  try {
+    for (let index2 = 0; index2 < children.length; index2++) {
+      const child = children[index2];
+      state2.indexStack[state2.indexStack.length - 1] = index2;
+      const next = children[index2 + 1];
+      let after = info.after;
+      if (next) {
+        const handle3 = state2.handlers[next.type];
+        const peek3 = handle3?.peek ?? handle3;
+        after = peek3 ? firstCharacter2(peek3(next, parent, state2, {
+          before: "",
+          after: "",
+          ...tracker.current()
+        })) : "";
+      }
+      const previous3 = results[results.length - 1];
+      if (typeof previous3 === "string" && (before === "\r" || before === "\n") && child.type === "html" && htmlKind2(child.value) !== 7) {
+        results[results.length - 1] = previous3.replace(/(\r?\n|\r)$/, " ");
+        before = " ";
+        tracker = state2.createTracker(info);
+        tracker.move(serialize3(results, info.before, info.after));
+      }
+      const handle2 = state2.handlers[child.type];
+      if (handle2?.attention) {
+        const { construct, markers, sizes, cjkFriendly } = handle2.attention(child, state2);
+        const sequences = attentionSequences2(child.type, markers, sizes);
+        const sequence = sequences[0];
+        const exit3 = state2.enter(construct);
+        tracker.move(sequence);
+        let inside;
+        try {
+          inside = phrasing3(child, state2, {
+            ...tracker.current(),
+            before: sequence,
+            after: sequence
+          });
+          tracker.move(serialize3(inside, sequence, sequence));
+          tracker.move(sequence);
+        } finally {
+          exit3();
+        }
+        results.push({
+          children: inside,
+          sequences,
+          cjk: Boolean(cjkFriendly)
+        });
+        before = lastCharacter2(sequence);
+      } else {
+        const value = state2.handle(child, parent, state2, {
+          ...tracker.current(),
+          after,
+          before
+        });
+        if (!value) continue;
+        tracker.move(value);
+        results.push(value);
+        before = value;
+      }
+    }
+    return results;
+  } finally {
+    state2.indexStack.pop();
+  }
+}
+function render2(items, chosen, before, after) {
+  const tokens = [];
+  let encodeAfter;
+  let previous3 = before;
+  for (let index2 = 0; index2 < items.length; index2++) {
+    const item = items[index2];
+    if (typeof item === "string") {
+      const token = {
+        value: item,
+        attention: void 0
+      };
+      if (encodeAfter && encodeAfter === firstCharacter2(item)) encode2([token], true);
+      encodeAfter = void 0;
+      tokens.push(token);
+      if (token.value) previous3 = token.value;
+      continue;
+    }
+    const sequence = chosen.get(item) || item.sequences[0];
+    const marker = sequence.charAt(0);
+    const next = items[index2 + 1];
+    const outsideAfter = next === void 0 ? after : typeof next === "string" ? next : chosen.get(next) || next.sequences[0];
+    const inside = render2(item.children, chosen, sequence, sequence);
+    const head = inside[0]?.value ?? "";
+    const open2 = encodeInfo2(previous3, head, marker, true, item.cjk);
+    if (open2.inside) encode2(inside, true);
+    const close = encodeInfo2(inside[inside.length - 1]?.value ?? "", outsideAfter, marker, false, item.cjk);
+    if (close.inside) encode2(inside, false);
+    if (open2.outside && lastCharacter2(previous3) !== "\n" && lastCharacter2(previous3) !== "\r") encode2(tokens, false);
+    if (close.outside) encodeAfter = firstCharacter2(outsideAfter);
+    tokens.push({
+      value: sequence,
+      attention: item
+    }, ...inside, {
+      value: sequence,
+      attention: item
+    });
+    previous3 = sequence;
+  }
+  return tokens;
+}
+function serialize3(items, before, after) {
+  let chosen = /* @__PURE__ */ new Map();
+  const initial = render2(items, chosen, before, after);
+  let tokens = initial;
+  let mistake = check2(tokens, before, after);
+  while (mistake) {
+    let improvement;
+    for (const attention5 of mistake.attention) {
+      const current = chosen.get(attention5) || attention5.sequences[0];
+      for (const sequence of attention5.sequences) {
+        if (sequence === current) continue;
+        const trial = new Map(chosen);
+        trial.set(attention5, sequence);
+        const rendered = render2(items, trial, before, after);
+        const next = check2(rendered, before, after);
+        if (!next || next.index > mistake.index) {
+          improvement = {
+            chosen: trial,
+            tokens: rendered,
+            mistake: next
+          };
+          break;
+        }
+      }
+      if (improvement) break;
+    }
+    if (!improvement) {
+      tokens = initial;
+      break;
+    }
+    chosen = improvement.chosen;
+    tokens = improvement.tokens;
+    mistake = improvement.mistake;
+  }
+  return tokens.map((token) => token.value).join("");
+}
+function containerPhrasing(parent, state2, info) {
+  return serialize3(phrasing3(parent, state2, info), info.before, info.after);
+}
+
+// node_modules/.pnpm/mdast-util-to-markdown-cjk-_6dd726f0432f0c5a6f4fb0980e95d06b/node_modules/mdast-util-to-markdown-cjk-friendly/dist/index.mjs
+function cjkFriendlyToMarkdown() {
+  return { handlers: {
+    ...cjkFriendlyPhrasingHandlers,
+    emphasis: cjkFriendlyAttention(handle.emphasis),
+    strong: cjkFriendlyAttention(handle.strong)
+  } };
+}
+
+// node_modules/.pnpm/remark-cjk-friendly@2.3.4_@_dc151b6e808f677a3364b154626d2968/node_modules/remark-cjk-friendly/dist/serializeOnly.js
+function remarkCjkFriendly2() {
+  const data = this.data();
+  (data.toMarkdownExtensions || (data.toMarkdownExtensions = [])).push(cjkFriendlyToMarkdown());
+}
+
+// node_modules/.pnpm/remark-cjk-friendly@2.3.4_@_dc151b6e808f677a3364b154626d2968/node_modules/remark-cjk-friendly/dist/bidi.js
+function remarkCjkFriendly3() {
+  remarkCjkFriendly.call(this);
+  remarkCjkFriendly2.call(this);
+}
+
+// node_modules/.pnpm/remark-cjk-friendly@2.3.4_@_dc151b6e808f677a3364b154626d2968/node_modules/remark-cjk-friendly/dist/index.js
+var src_default = remarkCjkFriendly3;
+
 // src/core/xml-text.ts
 var XmlTextError = class extends Error {
   constructor(label, code3, position2) {
@@ -12512,7 +14078,7 @@ function assertXmlText(value, label) {
 }
 
 // src/core/model.ts
-var parser = unified().use(remarkParse).use(remarkGfm);
+var parser = unified().use(remarkParse).use(remarkGfm).use(src_default);
 var CHINESE = "\u96F6\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D";
 function chineseNumber(value) {
   if (value < 10) return CHINESE[value];
@@ -12621,9 +14187,9 @@ function parseDocument(markdown) {
         warn("\u811A\u6CE8\u4EE5\u6807\u8BB0\u53CA\u6B63\u6587\u5F62\u5F0F\u4FDD\u7559\uFF0C\u4E0D\u751F\u6210 Word \u539F\u751F\u811A\u6CE8\u3002");
         return [{ text: `[\u6CE8\uFF1A${node2.label || node2.identifier}]`, ...style }];
       default: {
-        const fallback = node2;
+        const fallback2 = node2;
         warn("\u6709\u4E0D\u652F\u6301\u7684 Markdown \u5185\u5BB9\uFF0C\u5DF2\u5C3D\u91CF\u4EE5\u6587\u5B57\u4FDD\u7559\u3002");
-        return fallback.children?.flatMap((child) => inlines(child, style)) ?? [{ text: fallback.value ?? "", ...style }];
+        return fallback2.children?.flatMap((child) => inlines(child, style)) ?? [{ text: fallback2.value ?? "", ...style }];
       }
     }
   }
@@ -15197,7 +16763,7 @@ function requireBuffer() {
   return buffer;
 }
 var util = {};
-var types = {};
+var types2 = {};
 var shams$1;
 var hasRequiredShams$1;
 function requireShams$1() {
@@ -16606,7 +18172,7 @@ function requireIsTypedArray() {
 }
 var hasRequiredTypes;
 function requireTypes() {
-  if (hasRequiredTypes) return types;
+  if (hasRequiredTypes) return types2;
   hasRequiredTypes = 1;
   (function(exports$1) {
     var isArgumentsObject = /* @__PURE__ */ requireIsArguments();
@@ -16830,8 +18396,8 @@ function requireTypes() {
         }
       });
     });
-  })(types);
-  return types;
+  })(types2);
+  return types2;
 }
 var isBufferBrowser;
 var hasRequiredIsBufferBrowser;
@@ -17739,7 +19305,7 @@ function requireErrorsBrowser() {
     subClass.prototype.constructor = subClass;
     subClass.__proto__ = superClass;
   }
-  var codes = {};
+  var codes2 = {};
   function createErrorType(code3, message, Base) {
     if (!Base) {
       Base = Error;
@@ -17760,7 +19326,7 @@ function requireErrorsBrowser() {
     })(Base);
     NodeError.prototype.name = Base.name;
     NodeError.prototype.code = code3;
-    codes[code3] = NodeError;
+    codes2[code3] = NodeError;
   }
   function oneOf(expected, thing) {
     if (Array.isArray(expected)) {
@@ -17835,7 +19401,7 @@ function requireErrorsBrowser() {
     return "Unknown encoding: " + arg;
   }, TypeError);
   createErrorType("ERR_STREAM_UNSHIFT_AFTER_END_EVENT", "stream.unshift() after end event");
-  errorsBrowser.codes = codes;
+  errorsBrowser.codes = codes2;
   return errorsBrowser;
 }
 var state;
@@ -32683,6 +34249,32 @@ main().catch((error) => {
   process.stderr.write(JSON.stringify({ ok: false, error: error instanceof Error ? error.message : "\u8F6C\u6362\u5931\u8D25" }) + "\n");
   process.exitCode = 1;
 });
+/*! Bundled license information:
+
+mdast-util-to-markdown-cjk-friendly/dist/phrasing-D74LUlZv.mjs:
+  (*!
+  * Phrasing algorithm adapted from mdast-util-to-markdown (commit 388140e).
+  * Copyright (c) Titus Wormer <tituswormer@gmail.com>
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining a copy
+  * of this software and associated documentation files (the "Software"), to deal
+  * in the Software without restriction, including without limitation the rights
+  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  * copies of the Software, and to permit persons to whom the Software is
+  * furnished to do so, subject to the following conditions:
+  *
+  * The above copyright notice and this permission notice shall be included in
+  * all copies or substantial portions of the Software.
+  *
+  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  * SOFTWARE.
+  *)
+*/
 /*
 Runtime dependency license notices for Lighter - MD to Word
 
@@ -33073,6 +34665,19 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+
+get-east-asian-width@1.7.0 (MIT)
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
@@ -34140,6 +35745,38 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
+mdast-util-to-markdown-cjk-friendly@1.0.2 (MIT)
+Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
+
+MIT LICENSE
+
+Based on remark-gfm:
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+
 mdast-util-to-markdown@2.2.3 (MIT)
 (The MIT License)
 
@@ -34193,6 +35830,70 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ========================================================================
 
 micromark-core-commonmark@2.0.4 (MIT)
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+
+micromark-extension-cjk-friendly-util@3.0.1 (MIT)
+Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
+
+MIT LICENSE
+
+Based on micromark's sub-packages (micromark-util-character, micromark-util-symbol, and micromark-util-classify-character)
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+========================================================================
+
+micromark-extension-cjk-friendly@2.0.2 (MIT)
+Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
+
+MIT LICENSE
+
+Based on micromark and micromark-core-commonmark
+
 (The MIT License)
 
 Copyright (c) Titus Wormer <tituswormer@gmail.com>
@@ -35108,6 +36809,38 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 IN THE SOFTWARE.
 """
+
+========================================================================
+
+remark-cjk-friendly@2.3.4 (MIT)
+Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
+
+MIT LICENSE
+
+Based on remark-gfm:
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 

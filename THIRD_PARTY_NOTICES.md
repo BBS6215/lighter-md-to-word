@@ -12,5 +12,6 @@ Runtime dependencies:
 | unified | MIT | https://github.com/unifiedjs/unified |
 | remark-parse | MIT | https://github.com/remarkjs/remark |
 | remark-gfm | MIT | https://github.com/remarkjs/remark-gfm |
+| remark-cjk-friendly | MIT | https://github.com/tats-u/markdown-cjk-friendly |
 
 Full runtime dependency license text, including transitive dependencies, is generated as [THIRD_PARTY_LICENSES.txt](./THIRD_PARTY_LICENSES.txt) and embedded in the standalone HTML and CLI. This keeps the notices with the HTML when it is shared alone. Build and test tooling includes Vite, vite-plugin-singlefile, TypeScript, esbuild, Vitest, Playwright, and fflate under their respective licenses; see pnpm-lock.yaml for the exact dependency graph. Font files are not redistributed.

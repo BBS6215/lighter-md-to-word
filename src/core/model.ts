@@ -1,6 +1,7 @@
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import type { Root, RootContent, PhrasingContent, List, Definition } from 'mdast';
 import { assertXmlText } from './xml-text';
 
@@ -17,7 +18,7 @@ export interface DocumentModel {
   stats: { sourceCharacters: number; bodyCharacters: number; words: number };
 }
 
-const parser = unified().use(remarkParse).use(remarkGfm);
+const parser = unified().use(remarkParse).use(remarkGfm).use(remarkCjkFriendly);
 const CHINESE = '零一二三四五六七八九';
 export function chineseNumber(value: number): string {
   if (value < 10) return CHINESE[value];

@@ -12,7 +12,9 @@ function element<T extends HTMLElement>(id: string): T { return document.getElem
 const editor = element<HTMLTextAreaElement>('markdown');
 const picker = element<HTMLSelectElement>('profile-select');
 const filename = element<HTMLInputElement>('filename');
+const copyButton = element<HTMLButtonElement>('copy-content');
 const exportButton = element<HTMLButtonElement>('export-word');
+const previewContent = element('preview-content');
 const dialog = element<HTMLDialogElement>('settings-dialog');
 const scrollSync = new ScrollSync(editor, element('preview-viewport'), element('paper'));
 const unavailableStorage = { getItem() { throw new Error('Storage unavailable'); }, setItem() { throw new Error('Storage unavailable'); } };
@@ -22,7 +24,7 @@ const loaded = loadPreferences(storage);
 let store: ProfileStore = loaded.store, selected = loaded.selected;
 let model: DocumentModel | null = parseDocument('');
 let manualName: string | undefined, importedStem: string | undefined;
-let formInvalid = false, exporting = false, parseError: string | undefined;
+let formInvalid = false, exporting = false, copying = false, parseError: string | undefined;
 let messageToken = 0, messageTimer: ReturnType<typeof setTimeout> | undefined;
 let documentRevision = 0, profileImportToken = 0;
 let undoSnapshot: { text: string; manualName?: string; importedStem?: string } | null = null;
@@ -58,8 +60,10 @@ function refreshProfiles(): void {
   element<HTMLButtonElement>('create-profile').disabled = store.profiles.length >= 3;
   element('profile-count').textContent = `${store.profiles.length} / 3 套`;
 }
-function updateExportState(): void {
-  exportButton.disabled = !editor.value.trim() || formInvalid || exporting || !!parseError;
+function updateActionState(): void {
+  const hasSource = !!editor.value.trim();
+  exportButton.disabled = !hasSource || formInvalid || exporting || !!parseError;
+  copyButton.disabled = !hasSource || copying || !!parseError || model?.stats.bodyCharacters === 0;
   element<HTMLButtonElement>('clear-button').disabled = !editor.value;
 }
 function paintPreview(): void {
@@ -68,12 +72,11 @@ function paintPreview(): void {
   paper.hidden = !model || !editor.value.trim(); empty.hidden = !paper.hidden;
   empty.querySelector('h3')!.textContent = parseError ? '当前正文无法预览' : editor.value.trim() ? '正在更新预览…' : '粘贴或拖入最终稿';
   paper.style.padding = `${settings.margins.top}cm ${settings.margins.right}cm ${settings.margins.bottom}cm ${settings.margins.left}cm`;
-  const content = element('preview-content');
-  content.style.fontFamily = `"${settings.styles.body.font.replace(/[\\"]/g, '\\$&')}", serif`;
-  content.style.fontSize = `${settings.styles.body.size}pt`;
-  content.style.fontWeight = settings.styles.body.bold ? '700' : '400';
-  content.style.lineHeight = `${settings.paragraph.line}pt`;
-  content.innerHTML = model ? renderPreview(model, settings) : '';
+  previewContent.style.fontFamily = `"${settings.styles.body.font.replace(/[\\"]/g, '\\$&')}", serif`;
+  previewContent.style.fontSize = `${settings.styles.body.size}pt`;
+  previewContent.style.fontWeight = settings.styles.body.bold ? '700' : '400';
+  previewContent.style.lineHeight = `${settings.paragraph.line}pt`;
+  previewContent.innerHTML = model ? renderPreview(model, settings) : '';
   element('source-stats').textContent = `原文 ${Array.from(editor.value).length.toLocaleString()} 字符`;
   element('body-stats').textContent = model ? `正文 ${model.stats.bodyCharacters.toLocaleString()} 字符（不含空白）` : '正文尚未解析';
   element('profile-caption').textContent = current().name;
@@ -83,7 +86,7 @@ function paintPreview(): void {
   warnings.innerHTML = model?.warnings.length ? `<details${warningsOpen ? ' open' : ''}><summary>转换提示 · ${model.warnings.length} 项</summary><ul>${model.warnings.map(warning => `<li>${escapeHtml(warning)}</li>`).join('')}</ul></details>` : '';
   fitPaper();
   scrollSync.update(model, editor.value);
-  updateExportState();
+  updateActionState();
 }
 function parseNow(): DocumentModel | null {
   if (parseTimer) clearTimeout(parseTimer);
@@ -156,16 +159,16 @@ function applyFields(): void {
   }
   try {
     store = validateStore(candidate); formInvalid = false; settingsError(''); save(); paintPreview();
-  } catch (error) { formInvalid = true; settingsError(error instanceof Error ? error.message : '格式设置有误'); updateExportState(); }
+  } catch (error) { formInvalid = true; settingsError(error instanceof Error ? error.message : '格式设置有误'); updateActionState(); }
 }
 dialog.addEventListener('change', event => { if ((event.target as HTMLElement).dataset.path) applyFields(); });
 dialog.addEventListener('input', event => {
   const input = event.target as HTMLElement;
   if (input.dataset.path || input.id === 'profile-name' || input.id === 'new-profile-name') profileImportToken++;
 });
-element('settings-button').addEventListener('click', () => { formInvalid = false; settingsError(''); refreshProfiles(); renderSettings(); updateExportState(); dialog.showModal(); });
+element('settings-button').addEventListener('click', () => { formInvalid = false; settingsError(''); refreshProfiles(); renderSettings(); updateActionState(); dialog.showModal(); });
 dialog.addEventListener('close', () => {
-  formInvalid = false; settingsError(''); refreshProfiles(); renderSettings(); updateExportState();
+  formInvalid = false; settingsError(''); refreshProfiles(); renderSettings(); updateActionState();
   element('new-profile-row').hidden = true;
 });
 element('close-settings').addEventListener('click', () => dialog.close());
@@ -282,6 +285,33 @@ element('undo-button').addEventListener('click', () => {
   editor.value = undoSnapshot.text; manualName = undoSnapshot.manualName; importedStem = undoSnapshot.importedStem;
   forgetUndo(); documentChanged(); parseNow(); editor.focus();
 });
+copyButton.addEventListener('click', async () => {
+  if (copyButton.disabled || !(model ?? parseNow())) return;
+  const text = previewContent.innerText;
+  if (!text.trim()) return;
+  const html = `<div style="${escapeHtml(previewContent.style.cssText)}">${previewContent.innerHTML}</div>`;
+  const statusAtStart = messageToken;
+  copying = true;
+  updateActionState();
+  try {
+    let notice = '已复制';
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' }),
+      })]);
+    } catch {
+      await navigator.clipboard.writeText(text);
+      notice = '已复制纯文本';
+    }
+    if (statusAtStart === messageToken) message(notice);
+  } catch {
+    if (statusAtStart === messageToken) message('复制失败，请选中右侧预览内容后手动复制。', true);
+  } finally {
+    copying = false;
+    updateActionState();
+  }
+});
 exportButton.addEventListener('click', async () => {
   if (exporting || formInvalid || !editor.value.trim()) return;
   const parsed = parseNow();
@@ -294,14 +324,14 @@ exportButton.addEventListener('click', async () => {
   };
   const statusAtStart = messageToken;
   const mayReport = () => !parseError && (statusAtStart === messageToken || !element('app-message').classList.contains('error'));
-  exporting = true; updateExportState();
+  exporting = true; updateActionState();
   const loadingTimer = setTimeout(() => { if (exporting) exportButton.textContent = '正在生成…'; }, 200);
   try {
     const bytes = await generateWord(snapshot.model, snapshot.settings);
     download(new Uint8Array(bytes).buffer, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', snapshot.name);
     if (mayReport()) message(`${snapshot.name} 已生成并发起下载。${snapshot.revision !== documentRevision ? '页面正文已发生变化，本次下载使用点击导出时的内容。' : '请在下载目录查看；当前正文仍保留在页面。'}`);
   } catch (error) { if (mayReport()) message(error instanceof Error ? error.message : '生成失败，请重试。', true); }
-  finally { clearTimeout(loadingTimer); exporting = false; exportButton.textContent = '导出 Word'; updateExportState(); }
+  finally { clearTimeout(loadingTimer); exporting = false; exportButton.textContent = '导出 Word'; updateActionState(); }
 });
 document.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !dialog.open) { event.preventDefault(); exportButton.click(); } });
 const syncToggle = element<HTMLButtonElement>('sync-scroll'), syncKey = 'md2word.sync-scroll.v1';
